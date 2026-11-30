@@ -48,3 +48,18 @@
     .contact-map { transition: none; }
     .contact-map:hover, .contact-map:focus-visible, .contact-map:active { transform: none; }
   }
+
+.prescription-service {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px;
+  align-items: center;
+}
+.prescription-copy p { font-size: 14px; line-height: 1.8; }
+.prescription-copy p a { color: #005dcc; text-decoration: underline; }
+.prescription-photo { margin: 0; }
+.prescription-photo img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.prescription-photo figcaption { margin-top: 6px; font-size: 12px; color: #475d70; }
+@media (max-width: 720px) {
+  .prescription-service { grid-template-columns: minmax(0, 1fr); }
+}
