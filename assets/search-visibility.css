@@ -63,3 +63,11 @@
 @media (max-width: 720px) {
   .prescription-service { grid-template-columns: minmax(0, 1fr); }
 }
+
+.prescription-copy h3 { margin: 18px 0 8px; font-size: 17px; }
+.prescription-steps { padding-left: 1.25em; font-size: 14px; line-height: 1.65; }
+.prescription-steps li + li { margin-top: 8px; }
+.prescription-steps a { color: #005dcc; text-decoration: underline; }
+.prescription-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.prescription-photo-detail { aspect-ratio: 691 / 1160; overflow: hidden; border-radius: 6px; }
+.prescription-photo-detail img { transform: translateY(-10%); }
