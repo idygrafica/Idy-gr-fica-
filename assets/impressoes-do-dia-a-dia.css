@@ -219,3 +219,5 @@
  .daily-page .daily-school-portrait img{left:-40px}
 }
 @media(prefers-reduced-motion:reduce){.daily-page .daily-btn{transition:none}}
+
+.daily-page .daily-hero #daily-title span { font-size: clamp(2rem, 4.1vw, 3.75rem); line-height: 1.06; }

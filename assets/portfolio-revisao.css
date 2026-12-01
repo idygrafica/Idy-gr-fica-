@@ -1,0 +1,26 @@
+.idy-work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1.5rem;
+}
+.idy-work-grid article {
+  background: #f1f6f9;
+  border-radius: .75rem;
+  overflow: hidden;
+  padding-bottom: 1.2rem;
+}
+.idy-work-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.idy-work-grid h3,
+.idy-work-grid p,
+.idy-work-grid a {
+  margin-inline: 1rem;
+}
+.idy-work-grid a {
+  color: #07562c;
+  font-weight: 700;
+  text-decoration: underline;
+}

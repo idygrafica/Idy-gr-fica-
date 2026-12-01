@@ -98,3 +98,15 @@
     justify-self: center;
   }
 }
+
+.prescription-service {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 13rem);
+}
+.prescription-photo img {
+  max-height: 11rem;
+  object-fit: contain;
+  background: #e7edf2;
+}
+@media (max-width: 720px) {
+  .prescription-service { grid-template-columns: minmax(0, 1fr); }
+}
