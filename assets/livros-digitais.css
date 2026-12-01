@@ -82,3 +82,16 @@
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
 }
+
+.editorial-page .ed-hero-image.ed-book-cover {
+  aspect-ratio: 2.24;
+  overflow: hidden;
+}
+.editorial-page .ed-hero-image.ed-book-cover > img {
+  position: absolute;
+  top: -8%;
+  left: -4%;
+  width: 108%;
+  max-width: none;
+  height: auto;
+}
