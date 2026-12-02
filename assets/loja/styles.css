@@ -155,22 +155,6 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 8 / 5;
-  object-fit: cover;
-}
-
-.hero-print-sample figcaption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 60px;
-  padding: 6px 16px;
-}
-
-.hero-print-sample figcaption img {
-  width: auto;
-  height: 48px;
 }
 
 @media (max-width: 760px) {
