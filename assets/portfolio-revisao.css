@@ -12,7 +12,12 @@
 .idy-work-grid img {
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  box-sizing: border-box;
+  padding: 8px;
+  background: #eef3f6;
 }
 .idy-work-grid h3,
 .idy-work-grid p,
@@ -24,3 +29,7 @@
   font-weight: 700;
   text-decoration: underline;
 }
+
+/* Mesma moldura para fotos de trabalhos, sem cortar o material. */
+.idy-work-grid article { display: flex; flex-direction: column; }
+.idy-work-grid article a { margin-top: auto; padding-top: .5rem; }
