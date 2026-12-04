@@ -67,7 +67,7 @@ $('#product-grid').addEventListener('change',e=>{
  if(product.quantityPrices){
   const input=$(`#qty-${product.id}`);
   if(e.target.value!=='other')input.value=e.target.value;
-  else if(Object.hasOwn(product.quantityPrices,Number(input.value)))input.value='1';
+  else if(Object.hasOwn(product.quantityPrices,Number(input.value))||product.quoteQuantities?.includes(Number(input.value)))input.value='1';
   syncQuantityPrice(product);return;
  }
  const option=product.options.find(o=>o.id===e.target.value);
@@ -75,7 +75,7 @@ $('#product-grid').addEventListener('change',e=>{
 });
 function syncQuantityPrice(product){
  const amount=Number($(`#qty-${product.id}`).value),priced=Object.hasOwn(product.quantityPrices,amount);
- $(`#option-${product.id}`).value=priced?String(amount):'other';
+ $(`#option-${product.id}`).value=priced||product.quoteQuantities?.includes(amount)?String(amount):'other';
  $(`[data-add="${product.id}"]`).textContent=priced?'Adicionar ao carrinho':'Solicitar orçamento';
 }
 $('#product-grid').addEventListener('input',e=>{

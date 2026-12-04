@@ -23,4 +23,20 @@ const next=html.replace(marker,'<!-- idy:catalog:start -->'+cards+'<!-- idy:cata
 const output=next.replace(/<!-- idy:filters:start -->[\s\S]*?<!-- idy:filters:end -->/,'<!-- idy:filters:start -->'+renderShowcaseFilters()+'<!-- idy:filters:end -->');
 await writeFile('index.html',output);
 await buildDigitalPages(output);
+
+// As tabelas do receituário usam os mesmos totais do carrinho, sem valores duplicados.
+const receiptPath='receituario-controlado/index.html';
+let receipts=await readFile(receiptPath,'utf8');
+const receiptOptions=products.find(p=>p.id==='blocos').options;
+const currency=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+for(const [marker,id] of [['preto-e-branco','formato-16-pb'],['colorido','a5-75g-colorido']]){
+ const option=receiptOptions.find(o=>o.id===id);
+ if(!option?.quantityTotals) throw new Error('Tabela de receituário ausente: '+id);
+ const start='<!-- idy:receipt:'+marker+':start -->',end='<!-- idy:receipt:'+marker+':end -->';
+ const a=receipts.indexOf(start), b=receipts.indexOf(end,a+start.length);
+ if(a<0||b<0)throw new Error('Marcadores da tabela de receituário ausentes: '+marker);
+ const rows=Object.entries(option.quantityTotals).map(([n,cents])=>'<tr><th scope="row">'+n+' '+(n==='1'?'bloco':'blocos')+'</th><td>'+currency.format(cents/100)+'</td></tr>').join('');
+ receipts=receipts.slice(0,a+start.length)+rows+receipts.slice(b);
+}
+await writeFile(receiptPath,receipts);
 console.log('Catálogo inicial gerado com '+products.length+' produtos, usando o mesmo componente da loja.');

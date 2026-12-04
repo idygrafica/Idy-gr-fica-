@@ -126,3 +126,9 @@
   to = "/pedido-de-impressao"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/brindes-personalizados.html"
+  to = "/brindes-personalizados"
+  status = 301
+  force = true
