@@ -50,7 +50,7 @@
 .dtf-page .dtf-products{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .dtf-page .dtf-product{position:relative;border:1px solid #dce5ed;border-top:4px solid var(--ed-blue);padding:36px;display:flex;flex-direction:column;background:#fff}
 .dtf-page .dtf-product:nth-child(2){border-top-color:var(--ed-green);background:#f4f9f6}
-.dtf-page .dtf-product-number{font-size:48px;font-weight:800;line-height:1;color:#c9d8e5;margin-bottom:30px;letter-spacing:-.05em}
+.dtf-page .dtf-product-number{font-size:48px;font-weight:800;line-height:1;color:#42657d;margin-bottom:30px;letter-spacing:-.05em}
 .dtf-page .dtf-product h3{font-size:29px;margin:0 0 16px}
 .dtf-page .dtf-product>p:not(.ed-label){font-size:16px;color:var(--ed-gray);margin:0}
 .dtf-page .dtf-product ul{padding:0;margin:24px 0 30px;list-style:none}

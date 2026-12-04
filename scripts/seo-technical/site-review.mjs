@@ -84,8 +84,18 @@ async function testNavigation(context,width) {
     await page.goto(origin+'/contato');
     if(width===390){
       const menu=page.locator('.mobile-menu-toggle');
-      await menu.click();
-      assert.equal(await menu.getAttribute('aria-expanded'),'true');
+      await menu.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await menu.getAttribute('aria-expanded'),'true','Enter não abriu o menu');
+      const focusInNav = () => page.evaluate(()=>document.activeElement?.closest('#site-menu')?.id==='site-menu');
+      assert.equal(await focusInNav(),true,'Abrir o menu por teclado precisa levar o foco à navegação');
+      await page.keyboard.press('Tab');
+      assert.equal(await focusInNav(),true,'Tab saiu da navegação antes de percorrer os links');
+      await page.keyboard.press('Escape');
+      assert.equal(await menu.getAttribute('aria-expanded'),'false','Escape não fechou o menu');
+      assert.ok(await menu.evaluate(button=>document.activeElement===button),'Escape não devolveu o foco ao botão');
+      await page.keyboard.press('Space');
+      assert.equal(await menu.getAttribute('aria-expanded'),'true','Espaço não reabriu o menu');
       await evidence(page,width,'menu-celular');
     }
     const navLink=page.locator('#site-menu a[href="/servicos"]').first();
@@ -125,7 +135,10 @@ try {
           assert.equal(await page.locator('h1').count(),1,'Esperado um único H1');
           assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),official.origin+path,'Canônica divergente');
           assert.ok((await page.locator('meta[name="description"]').getAttribute('content'))?.trim(),'Descrição meta vazia');
-          for(const json of await page.locator('script[type="application/ld+json"]').allTextContents())JSON.parse(json);
+          const structured = await page.locator('script[type="application/ld+json"]').allTextContents();
+          assert.ok(structured.length,'Dados estruturados ausentes: '+path);
+          for(const json of structured)JSON.parse(json);
+          assert.equal(await page.locator('img:not([alt])').count(),0,'Imagem sem atributo alt: '+path);
           const scan=await page.evaluate(()=>({
             width:document.documentElement.scrollWidth,viewport:innerWidth,
             images:[...document.images].filter(i=>!i.naturalWidth).map(i=>i.currentSrc||i.getAttribute('src')),

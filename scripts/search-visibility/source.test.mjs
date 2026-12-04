@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {auditPageSource,origin,pageFile,sitemapPaths,verifyRobots} from './source.mjs';
+import {readFile} from 'node:fs/promises';
+import {auditLocalSources,auditPageSource,jsonLd,origin,pageFile,sitemapPaths,structuredNodes,verifyRobots} from './source.mjs';
 import {assertAllowed} from './proposal-git.mjs';
 
 const sitemap=(...urls)=>'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+url+'</loc></url>').join('')+'</urlset>';
@@ -34,4 +35,43 @@ test('A lista de proposta não autoriza alterações comerciais ou renomes',()=>
  const allowed=new Set(['cortes-especiais.html']);
  assert.doesNotThrow(()=>assertAllowed(['cortes-especiais.html'],allowed));
  assert.throws(()=>assertAllowed(['cortes-especiais.html','assets/loja/catalog.js'],allowed),/assets\/loja\/catalog\.js/);
+});
+
+
+test('O sitemap oficial serve páginas com JSON-LD válido e as entidades de impressão são navegáveis',async()=>{
+ const {paths,metadata}=await auditLocalSources();
+ assert.deepEqual(metadata.filter(page=>!page.structuredData).map(page=>page.path),[],'Páginas oficiais sem JSON-LD');
+ const home=structuredNodes(await readFile(pageFile('/'),'utf8'));
+ const website=home.find(x=>x['@type']==='WebSite');
+ const business=home.find(x=>x['@type']==='LocalBusiness');
+ assert.equal(website['@id'],origin+'/#website');
+ assert.equal(business['@id'],origin+'/#business');
+
+ for(const path of ['/pedido-de-impressao','/receituario-controlado/']){
+  assert(paths.includes(path));
+  const source=await readFile(pageFile(path),'utf8');
+  const schema=jsonLd(source).find(x=>x['@graph']?.some(y=>y['@type']==='Service'));
+  assert.equal(schema['@context'],'https://schema.org');
+  const graph=schema['@graph'];
+  const page=graph.find(node=>node['@type']==='WebPage');
+  const service=graph.find(node=>node['@type']==='Service');
+  assert(page&&service);
+  assert.equal(new Set(graph.map(x=>x['@id'])).size,graph.length);
+  assert.equal(page.url,origin+path);
+  assert.equal(service.url,page.url);
+  assert.equal(page.isPartOf['@id'],website['@id']);
+  assert.equal(service.provider['@id'],business['@id']);
+  assert.equal(page.mainEntity['@id'],service['@id']);
+  assert.equal(service.areaServed.name,'Porto Alegre');
+  assert(service.name&&service.serviceType&&service.description);
+  assert.doesNotMatch(JSON.stringify(graph),/"(?:offers|price|priceCurrency|openingHours|openingHoursSpecification|hasCertification)"\s*:/);
+
+  if(path==='/receituario-controlado/'){
+   const trail=graph.find(x=>x['@id']===page.breadcrumb['@id']);
+   assert.equal(trail['@type'],'BreadcrumbList');
+   assert.deepEqual(trail.itemListElement.map(x=>x.position),[1,2,3]);
+   assert.deepEqual(trail.itemListElement.map(x=>x.item),[origin+'/',origin+'/servicos',page.url]);
+   assert(trail.itemListElement.every(x=>x['@type']==='ListItem'&&x.name));
+  }
+ }
 });
