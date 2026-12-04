@@ -1,10 +1,11 @@
 import {digitalProducts} from './digital-products.js';
 export function renderDigitalCard(p,detail=false){
  const c=digitalProducts[p.id];if(!c)return null;
+ const action=detail?'Configure seu produto':'Ver produto';
  return `<article class="product digital-product" data-product="${p.id}" id="produto-${p.id}">
  <figure class="showcase-photo">${detail?'':`<a href="${c.url}" aria-label="Conhecer ${c.name}">`}<img src="${c.photo}" alt="${c.name} em Porto Alegre: apresentação ilustrativa" width="1536" height="1024" loading="lazy" decoding="async">${detail?'':'</a>'}</figure>
  <div class="product-content">${detail?`<h2 class="digital-product-name">${c.name}</h2>`:`<h3><a href="${c.url}">${c.name}</a></h3>`}<p class="product-description">${c.description}</p><div class="price"><strong>Sob consulta</strong><small>Produção confirmada pela equipe antes do pedido.</small></div>
- <details class="product-details" name="idy-product-details"${detail?' open':''}><summary class="view-product" aria-label="Ver produto: ${c.name}"><span>${detail?'CONFIGURE SEU PRODUTO':'VER PRODUTO'}</span><span aria-hidden="true">→</span></summary>
+ <details class="product-details" name="idy-product-details"${detail?' open':''}><summary class="view-product" aria-label="${action}: ${c.name}"><span>${action.toUpperCase()}</span><span aria-hidden="true">→</span></summary>
  <noscript><p>Configure seu orçamento pelo <a href="https://wa.me/5551981687562">WhatsApp da IDY Gráfica</a>. Ative JavaScript para guardar as opções no carrinho.</p></noscript><form class="digital-form" data-digital="${p.id}">${detail?'<h3 class="digital-form-title">Configure sua solicitação</h3>':'<h4>Configure sua solicitação</h4>'}
  ${c.kind==='blocos'?`<label for="digital-format-${p.id}">Formato</label><select id="digital-format-${p.id}" name="format">${c.formats.map(f=>`<option>${f}</option>`).join('')}</select>`:'<input type="hidden" name="format" value="Simples">'}
  <label for="digital-quantity-${p.id}">Quantidade de ${c.kind==='blocos'?'blocos':'pastas'}</label><select name="quantity" id="digital-quantity-${p.id}">${c.quantities.map(n=>`<option value="${n}">${n.toLocaleString('pt-BR')} ${c.kind==='blocos'?'blocos':'pastas'}</option>`).join('')}</select>

@@ -13,9 +13,13 @@ if(menuBtn && navLinks){
     menuBtn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
     if(restoreFocus)menuBtn.focus();
   };
-  menuBtn.addEventListener('click',()=>{
+  menuBtn.addEventListener('click',event=>{
+    if(!menuQuery.matches)return;
     const open=menuBtn.getAttribute('aria-expanded')!=='true';
     setMenuOpen(open);
+    // A navegação vem antes do botão no DOM: ao abrir pelo teclado,
+    // entre no menu em vez de pular seus links no próximo Tab.
+    if(open && event.detail===0)navLinks.querySelector('a[href]')?.focus();
   });
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape' && menuBtn.getAttribute('aria-expanded')==='true')setMenuOpen(false,true);
