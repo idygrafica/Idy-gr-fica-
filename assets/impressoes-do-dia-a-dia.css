@@ -221,3 +221,25 @@
 @media(prefers-reduced-motion:reduce){.daily-page .daily-btn{transition:none}}
 
 .daily-page .daily-hero #daily-title span { font-size: clamp(2rem, 4.1vw, 3.75rem); line-height: 1.06; }
+
+/* O selo fica à direita; no celular o atalho compacto não cobre suas linhas. */
+@media (max-width:620px) {
+  .daily-page .whats-widget {
+    right:auto!important;
+    left:max(12px,env(safe-area-inset-left))!important;
+    bottom:max(12px,env(safe-area-inset-bottom))!important;
+    align-items:flex-start!important;
+  }
+  .daily-page .whats-widget .whats-note,
+  .daily-page .whats-widget .whats-copy,
+  .daily-page .whats-widget .whats-arrow {display:none!important}
+  .daily-page .whats-widget .whats-icon-clean {background:var(--daily-green)!important}
+  .daily-page .whats-widget .whats.whats-pro.whats-new {
+    box-sizing:border-box;
+    width:54px!important;
+    height:54px!important;
+    padding:0!important;
+    gap:0!important;
+    justify-content:center;
+  }
+}
