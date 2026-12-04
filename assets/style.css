@@ -557,3 +557,13 @@
   border-right: .07em solid currentColor;
   transform: translateY(-.08em) rotate(45deg);
 }
+
+/* Os CTAs de Sobre e Contato mantêm a identidade verde com texto legível. */
+.cta.idy-quote-action,.btn.primary.idy-quote-action {
+  background:linear-gradient(135deg,#0e633a,#157549)!important;
+  color:#fff!important;
+}
+.cta.idy-quote-action:focus-visible,.btn.primary.idy-quote-action:focus-visible {
+  outline:3px solid #092a52;
+  outline-offset:3px;
+}
