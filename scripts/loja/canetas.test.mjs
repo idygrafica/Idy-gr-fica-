@@ -39,3 +39,14 @@ test('mensagem comercial usa quantidade, DTF UV, valor unitário e total aprovad
  const url=new URL(whatsappUrl(addItem([],'canetas','personalizada',500)));const text=url.searchParams.get('text');
  assert.equal(url.pathname,'/5551981687562');assert.match(text,/Personalização DTF UV/);assert.match(text,/500 unidade/);assert.match(text,/Unitário: R\$\s4,60/);assert.match(text,/Total: R\$\s2\.300,00/);
 });
+
+test('50 canetas são uma opção explícita de orçamento, sem alterar o preço do lote de 100',()=>{
+ const p=products.find(p=>p.id==='canetas');
+ assert.deepEqual(p.quoteQuantities,[50]);
+ const c=addItem([],'canetas','personalizada',50);
+ const s=summarize(c);
+ assert.equal(s.pending,1);
+ assert.equal(s.items[0].totalCents,null);
+ assert.match(new URL(whatsappUrl(c)).searchParams.get('text'),/50 unidade\(s\)[\s\S]+Preço a confirmar/);
+ assert.equal(details(100).totalCents,52000);
+});

@@ -20,6 +20,7 @@ try{
   for(const selector of ['.brand img','.hero-print-photo'])assert(await page.locator(selector).evaluate(el=>el.complete&&el.naturalWidth>0));
   const details=page.locator('[data-product="a3"] .product-details');
   if(await details.count()&&await details.getAttribute('open')===null)await details.locator('summary').click();
+  assert.equal(await page.locator('#option-a3').inputValue(),'a4-75g-frente');
   await page.locator('#qty-a3').fill('3');await page.locator('[data-add="a3"]').click();
   if(width===390)await page.locator('.cart-toggle').click();
   assert.match(await page.locator('#cart-totals').innerText(),/13,50/);

@@ -52,7 +52,13 @@ try {
    const page=await context.newPage();
    await page.goto(origin);await page.waitForFunction(()=>document.querySelector('[data-category="brindes"]'));
    assert.equal(await page.locator('.product').count(),10);
-   assert.match(await page.locator('#produto-a3 .price').innerText(),/2,20[\s\S]+A4 · papel 75 g · colorida frente/);
+   assert.match(await page.locator('#produto-a3 .price').innerText(),/4,50[\s\S]+1 folha[\s\S]+A4/);
+   assert.equal(await page.locator('#option-a3').inputValue(),'a4-75g-frente');
+   const a4=page.locator('#produto-a3');
+   await a4.locator('summary').click();
+   assert.match(await a4.locator('.commercial-totals').innerText(),/4,50/);
+   await a4.locator('summary').click();
+
    await page.locator('#category-filter').selectOption('brindes');
    assert.equal(await page.locator('.product').count(),2);
    const gift=page.locator('#produto-brindes');
@@ -77,8 +83,33 @@ try {
    assert.match(url.searchParams.get('text'),/Copo térmico/);
    assert.match(url.searchParams.get('text'),/Total: R\$\s21,00/);
    assert.match(url.searchParams.get('text'),/itens sob orçamento não estão incluídos/i);
-   results.checkout.push({width,whatsapp:true,realMessagesSent:0});
-   await whatsapp.close();await page.close();
+   await whatsapp.close();
+   await page.locator('#clear-cart').click();
+   if(width===390)await page.keyboard.press('Escape');
+   const rx=page.locator('#produto-blocos');
+   await rx.locator('summary').click();
+   await page.locator('#tier-blocos').selectOption('5');
+   assert.match(await rx.locator('.commercial-totals').innerText(),/95,00/);
+   await rx.locator('[data-add="blocos"]').click();
+   const pens=page.locator('#produto-canetas');
+   await pens.locator('summary').click();
+   await page.locator('#option-canetas').selectOption('50');
+   await pens.locator('[data-add="canetas"]').click();
+   if(width===390)await page.locator('.cart-toggle').click();
+   const url2=new URL(await page.locator('#checkout').getAttribute('href'));
+   assert.equal(url2.origin,'https://wa.me');
+   const wa2=url2.searchParams.get('text');
+   assert.match(wa2,/preto e branco.*formato 16/);
+   assert.match(wa2,/Canetas personalizadas[\s\S]*50/);
+   assert.match(wa2,/95,00/);
+   assert.match(wa2,/itens sob orçamento não estão incluídos/i);
+   await page.locator('[data-quantity="0"]').fill('6');
+   await page.locator('[data-quantity="0"]').press('Tab');
+   assert.match(await page.locator('#cart-totals').innerText(),/0,00/);
+   const url3=new URL(await page.locator('#checkout').getAttribute('href'));
+   assert.doesNotMatch(url3.searchParams.get('text'),/95,00/);
+   results.checkout.push({width,whatsapp:true,realMessagesSent:0,receituario:true,quantidadeNaoTabelada:true,canetas50SobConsulta:true});
+   await page.close();
   }
   if(width===390){
    const page=await context.newPage();

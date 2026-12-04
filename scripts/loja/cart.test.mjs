@@ -6,7 +6,7 @@ test('os oito produtos originais e dois novos estão cadastrados com IDs únicos
  assert.equal(products.length,10);assert.equal(new Set(products.map(p=>p.id)).size,10);
 });
 test('somente opções aprovadas por folha ou lote têm preço fixo; opções sob consulta não recebem valores inventados',()=>{
- for(const p of products)for(const o of p.options)assert.equal(o.priceCents,p.id==='a3'?({frente:450,duplex:700,'a4-75g-frente':220,'a3-couche-300g-frente':450,'a3-supremo-250g-frente':500}[o.id]):p.id==='cartoes'?({100:2000,500:8900,1000:14000}[o.id]):null);
+ for(const p of products)for(const o of p.options)assert.equal(o.priceCents,p.id==='a3'?({frente:450,duplex:700,'a4-75g-frente':450,'a3-couche-300g-frente':450,'a3-supremo-250g-frente':500}[o.id]):p.id==='cartoes'?({100:2000,500:8900,1000:14000}[o.id]):null);
 });
 for (const [qty,side,total] of [[1,'frente',450],[3,'frente',1350],[10,'frente',4500],[100,'frente',45000],[1,'duplex',700],[3,'duplex',2100],[10,'duplex',7000],[100,'duplex',70000]]) {
  test(`${qty} folha(s) A3 ${side}: ${total} centavos`,()=>assert.equal(summarize(addItem([],'a3',side,qty)).knownTotalCents,total));
