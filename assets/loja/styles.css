@@ -162,3 +162,18 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Atalhos compactos no celular, sem reduzir a área de toque. */
+@media (max-width: 600px) {
+  .hero-editorial .hero-service-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-editorial .hero-service-links a {
+    min-width: 0;
+    min-height: 48px;
+    gap: 7px;
+    padding-inline: 9px;
+    overflow-wrap: anywhere;
+  }
+}

@@ -129,7 +129,7 @@
 
 /* WhatsApp CTA — versão compacta e elegante */
 .whats-widget{right:22px!important;bottom:20px!important;gap:5px!important;align-items:flex-end!important}
-.whats-note{color:#49d66f!important;font-size:12px!important;line-height:1.12!important;font-weight:700!important;margin-right:14px!important;transform:rotate(-2deg)!important;text-shadow:none!important}
+.whats-note{color:#49d66f!important;background:#14241b;border-radius:.5rem;padding:.4rem .55rem;font-size:12px!important;line-height:1.12!important;font-weight:700!important;margin-right:14px!important;transform:rotate(-2deg)!important;text-shadow:none!important}
 .whats-note-arrow{font-size:19px!important;margin-top:2px!important;margin-right:72px!important;line-height:.8!important}
 .whats-widget .whats.whats-pro.whats-new{
   width:255px!important;height:62px!important;min-width:0!important;
@@ -544,4 +544,16 @@
 }
 @media(max-width:620px){
   .hero-mascot{width:168px!important;right:-6px!important;bottom:-6px!important}
+}
+
+/* Desenha as setas dos atalhos sem acrescentar símbolos ao nome anunciado. */
+.cta-ai-arrow::before,
+.whats-arrow::before {
+  content: "";
+  display: inline-block;
+  width: .23em;
+  height: .23em;
+  border-top: .07em solid currentColor;
+  border-right: .07em solid currentColor;
+  transform: translateY(-.08em) rotate(45deg);
 }
