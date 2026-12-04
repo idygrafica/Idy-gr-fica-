@@ -545,3 +545,15 @@
 @media(max-width:620px){
   .hero-mascot{width:168px!important;right:-6px!important;bottom:-6px!important}
 }
+
+/* Desenha as setas dos atalhos sem acrescentar símbolos ao nome anunciado. */
+.cta-ai-arrow::before,
+.whats-arrow::before {
+  content: "";
+  display: inline-block;
+  width: .23em;
+  height: .23em;
+  border-top: .07em solid currentColor;
+  border-right: .07em solid currentColor;
+  transform: translateY(-.08em) rotate(45deg);
+}
