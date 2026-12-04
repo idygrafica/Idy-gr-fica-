@@ -10,32 +10,26 @@ on:
       - scripts/seo-technical/build-catalog.mjs
       - .github/workflows/vitrine-preview.yml
       - VITRINE_IDY_REVISAO.md
-  push:
-    branches: [main]
-    paths:
-      - index.html
-      - assets/loja/**
-      - scripts/vitrine/**
-      - scripts/loja/public-browser.mjs
-      - .github/workflows/vitrine-preview.yml
 permissions:
   contents: read
 jobs:
   preview:
-    if: github.head_ref == 'codex/vitrine-produtos-idy' || github.ref == 'refs/heads/main'
+    # Auditoria da proposta original; a versão atual é verificada em site-checks.yml.
+    if: github.head_ref == 'codex/vitrine-produtos-idy'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       CHROMIUM_PATH: /usr/bin/google-chrome
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '24'
+          package-manager-cache: false
       - name: Conferir preços existentes e criação por arte
         run: |
           node scripts/loja/cart.test.mjs
@@ -45,16 +39,10 @@ jobs:
       - name: Preparar Chrome para conferir a prévia
         run: npm install --prefix .preview-tools --ignore-scripts --no-package-lock --no-audit --no-fund playwright@1.55.0
       - name: Verificar vitrine, filtros, preços, carrinho e preservação
-        if: github.event_name == 'pull_request'
         env:
           PREVIEW_ORIGIN: https://deploy-preview-${{ github.event.pull_request.number }}--idygrafica.netlify.app
         run: node scripts/vitrine/check.mjs
-      - name: Conferir a vitrine publicada no site oficial
-        if: github.event_name == 'push'
-        env:
-          VERIFY_ORIGIN: https://idygrafica.com.br
-        run: node scripts/digital-products/browser.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
           name: vitrine-idy-previas-e-testes

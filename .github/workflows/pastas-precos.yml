@@ -1,70 +1,48 @@
-name: Pastas com bolsa — preços e publicação autorizada
+name: Pastas com bolsa — validação permanente
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
-    paths:
-      - index.html
-      - assets/loja/**
-      - scripts/pastas-prices/**
-      - scripts/approved-prices/**
-      - scripts/digital-products/browser.mjs
-      - PASTAS_COM_BOLSA_REVISAO.md
-      - .github/workflows/pastas-precos.yml
-  push:
     branches: [main]
     paths:
       - index.html
       - assets/loja/**
       - scripts/pastas-prices/**
+      - scripts/digital-products/browser.mjs
+      - scripts/approved-prices/**
+      - scripts/seo-technical/server.mjs
       - .github/workflows/pastas-precos.yml
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   verify:
-    if: github.head_ref == 'codex/precos-pastas-com-bolsa' || github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       CHROMIUM_PATH: /usr/bin/google-chrome
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '24'
-      - name: Testar os 100 cenários comerciais
-        run: |
-          node scripts/loja/cart.test.mjs
-          node scripts/loja/canetas.test.mjs
-          node scripts/digital-products/pricing.test.mjs
-          node scripts/approved-prices/pricing.test.mjs
-          node scripts/pastas-prices/pricing.test.mjs
-          node scripts/seo-technical/build-catalog.mjs
+          package-manager-cache: false
+      - name: Testar os cenários comerciais vigentes
+        run: node --test scripts/loja/*.test.mjs scripts/approved-prices/*.test.mjs scripts/digital-products/*.test.mjs scripts/pastas-prices/*.test.mjs
+      - name: Gerar catálogo local
+        run: node scripts/seo-technical/build-catalog.mjs
       - name: Preparar navegador isolado
         run: npm install --prefix .preview-tools --ignore-scripts --no-package-lock --no-audit --no-fund playwright@1.55.0
-      - name: Conferir a prévia de pastas
-        if: github.event_name == 'pull_request'
-        env:
-          PREVIEW_ORIGIN: https://deploy-preview-${{ github.event.pull_request.number }}--idygrafica.netlify.app
+      - name: Conferir pastas, criação de arte e orçamento no navegador local
         run: node scripts/pastas-prices/browser.mjs
-      - name: Conferir pastas em produção
-        if: github.event_name == 'push'
-        env:
-          VERIFY_ORIGIN: https://idygrafica.com.br
-        run: node scripts/pastas-prices/browser.mjs
-      - name: Conferir demais preços e produtos digitais
-        env:
-          VERIFY_ORIGIN: ${{ github.event_name == 'push' && 'https://idygrafica.com.br' || '' }}
+      - name: Conferir os demais preços e produtos digitais
         run: |
           node scripts/approved-prices/browser.mjs
           node scripts/digital-products/browser.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
-          name: pastas-precos-previas-e-testes
+          name: pastas-precos-testes
           include-hidden-files: true
           path: |
             .preview/pastas-prices/

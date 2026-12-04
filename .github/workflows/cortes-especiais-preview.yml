@@ -1,53 +1,61 @@
-name: Cortes Especiais — revisão visual e prévia para aprovação
+name: Cortes Especiais — validação permanente
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
+    branches: [main]
     paths:
       - cortes-especiais.html
       - assets/cortes-especiais.css
-      - scripts/cortes-especiais/check.mjs
+      - assets/navegacao.css
+      - assets/style.css
+      - scripts/cortes-especiais/**
+      - scripts/seo-technical/server.mjs
       - .github/workflows/cortes-especiais-preview.yml
-      - CORTES_ESPECIAIS_REVISAO.md
+  workflow_dispatch:
+    inputs:
+      proposal_base:
+        description: SHA-base opcional para conferir apenas o escopo de uma proposta histórica
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
   verify:
-    # Migrações de SEO têm cobertura própria: 100 testes, 16 páginas e preservação estrita.
-    # A revisão visual histórica só se aplica às demais propostas.
-    if: github.head_ref != 'codex/auditoria-seo-busca' && github.head_ref != 'codex/seo-dominio-idygrafica-com-br'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     env:
       CHROMIUM_PATH: /usr/bin/google-chrome
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '24'
-      - name: Conferir os preços e o carrinho existentes
-        run: |
-          node scripts/loja/cart.test.mjs
-          node scripts/loja/canetas.test.mjs
-          node scripts/seo-technical/build-catalog.mjs
+          package-manager-cache: false
       - name: Preparar automação com o Chrome disponível no runner
         run: npm install --prefix .preview-tools --ignore-scripts --no-package-lock --no-audit --no-fund playwright@1.55.0
-      - name: Conferir Cortes Especiais, SEO, produção preservada e capturas
-        env:
-          PREVIEW_ORIGIN: https://deploy-preview-${{ github.event.pull_request.number }}--idygrafica.netlify.app
+      - name: Conferir Cortes Especiais no site local
         run: node scripts/cortes-especiais/check.mjs
-      - name: Conferir navegação e compra na loja
-        run: node scripts/loja/browser.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
-          name: cortes-especiais-revisao-e-previas
+          name: cortes-especiais-validacao-atual
           include-hidden-files: true
-          path: |
-            .preview/cortes-especiais/
-            .preview/loja/browser-report.json
-
-
+          path: .preview/cortes-especiais/
+  proposal-scope:
+    if: github.event_name == 'workflow_dispatch' && inputs.proposal_base != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Conferir a lista histórica de arquivos permitidos
+        env:
+          PROPOSAL_BASE: ${{ inputs.proposal_base }}
+        run: node scripts/cortes-especiais/scope.mjs --base "$PROPOSAL_BASE"

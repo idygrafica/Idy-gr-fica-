@@ -1,7 +1,7 @@
 name: Livros Digitais — revisão e verificação da publicação
 on:
   push:
-    branches: [codex/livros-digitais-comercial, main]
+    branches: [codex/livros-digitais-comercial]
     paths:
       - livros-digitais.html
       - assets/livros-digitais.css
@@ -12,17 +12,17 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '24'
+          package-manager-cache: false
       - name: Testar cálculos e carrinho existentes
         run: |
           node scripts/loja/cart.test.mjs
@@ -37,7 +37,7 @@ jobs:
         run: node scripts/livros/check.mjs
       - name: Conferir fluxos existentes da loja
         run: node scripts/loja/browser.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
           name: livros-digitais-revisao
@@ -45,30 +45,3 @@ jobs:
           path: |
             .preview/livros/
             .preview/loja/browser-report.json
-
-  published:
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - name: Instalar navegador isolado para conferir a produção
-        run: |
-          npm install --prefix .preview-tools --ignore-scripts --no-package-lock --no-audit --no-fund playwright@1.55.0
-          ./.preview-tools/node_modules/.bin/playwright install --with-deps chromium
-      - name: Aguardar publicação e verificar Livros Digitais em produção
-        env:
-          PUBLICATION: 'true'
-        run: node scripts/livros/check.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: livros-digitais-producao-verificada
-          include-hidden-files: true
-          path: .preview/livros/

@@ -1,7 +1,7 @@
 name: Canetas DTF UV — preços e publicação
 on:
   push:
-    branches: [codex/precos-canetas-dtf-uv, main]
+    branches: [codex/precos-canetas-dtf-uv]
     paths:
       - assets/loja/app.js
       - assets/loja/cart.js
@@ -16,15 +16,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '24'
+          package-manager-cache: false
       - name: Conferir preservação dos produtos, imagens e layout
-        if: github.ref == 'refs/heads/codex/precos-canetas-dtf-uv'
         run: node scripts/loja/canetas-preservation.mjs
       - name: Testar preços e regressões
         run: |
@@ -35,10 +35,8 @@ jobs:
           npm install --prefix .preview-tools --ignore-scripts --no-package-lock --no-audit --no-fund playwright@1.55.0
           ./.preview-tools/node_modules/.bin/playwright install --with-deps chromium
       - name: Testar canetas no computador e celular
-        env:
-          PUBLICATION: ${{ github.ref == 'refs/heads/main' && 'true' || '' }}
         run: node scripts/loja/browser-canetas.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
           name: canetas-precos-testes

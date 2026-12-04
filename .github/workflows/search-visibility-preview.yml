@@ -1,65 +1,66 @@
-name: Visibilidade Google e ChatGPT — prévia e publicação autorizada
+name: Visibilidade Google e ChatGPT — validação técnica
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - '*.html'
-      - robots.txt
-      - assets/search-visibility.css
-      - scripts/search-visibility/**
-      - AUDITORIA_BUSCA_IDY_20261103.md
-      - .github/workflows/search-visibility-preview.yml
-  push:
     branches: [main]
     paths:
-      - '*.html'
+      - '**/*.html'
       - robots.txt
+      - sitemap.xml
+      - netlify.toml
       - assets/search-visibility.css
       - scripts/search-visibility/**
+      - scripts/seo-technical/server.mjs
       - .github/workflows/search-visibility-preview.yml
+  workflow_dispatch:
+    inputs:
+      proposal_base:
+        description: SHA-base opcional para conferir apenas o escopo de uma proposta histórica
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
-  preview:
-    if: github.head_ref == 'codex/auditoria-seo-busca' || github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     env:
       CHROMIUM_PATH: /usr/bin/google-chrome
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '24'
-      - name: Conferir os 100 testes comerciais preservados
+          package-manager-cache: false
+      - name: Gerar catálogo e conferir sitemap, indexação técnica e metadados
         run: |
-          node scripts/loja/cart.test.mjs
-          node scripts/loja/canetas.test.mjs
-          node scripts/digital-products/pricing.test.mjs
-          node scripts/approved-prices/pricing.test.mjs
-          node scripts/pastas-prices/pricing.test.mjs
           node scripts/seo-technical/build-catalog.mjs
-      - name: Auditar produção sem modificações
-        run: python scripts/search-visibility/audit.py
+          node scripts/search-visibility/source.mjs
       - name: Preparar navegador isolado
         run: npm install --prefix .preview-tools --ignore-scripts --no-package-lock --no-audit --no-fund playwright@1.55.0
-      - name: Conferir prévia, SEO, dados confirmados e preservação da loja
-        if: github.event_name == 'pull_request'
-        env:
-          PREVIEW_ORIGIN: https://deploy-preview-${{ github.event.pull_request.number }}--idygrafica.netlify.app
+      - name: Conferir as páginas e o SEO no navegador local
         run: node scripts/search-visibility/check.mjs
-      - name: Conferir produção autorizada no computador e celular
-        if: github.event_name == 'push'
-        env:
-          VERIFY_ORIGIN: https://idygrafica.com.br
-        run: node scripts/search-visibility/check.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
-          name: auditoria-google-chatgpt-previa
+          name: auditoria-tecnica-busca
           include-hidden-files: true
           path: .preview/search-visibility/
+  proposal-scope:
+    if: github.event_name == 'workflow_dispatch' && inputs.proposal_base != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Conferir a lista histórica de arquivos permitidos
+        env:
+          PROPOSAL_BASE: ${{ inputs.proposal_base }}
+        run: node scripts/search-visibility/scope.mjs --base "$PROPOSAL_BASE"

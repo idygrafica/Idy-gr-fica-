@@ -10,13 +10,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '24'
+          package-manager-cache: false
       - name: Conferir páginas, imagens, SEO e rotas preservadas
         run: node scripts/loja/preservation.mjs
       - name: Conferir cálculos e proteção de preços
@@ -40,22 +41,26 @@ jobs:
         env:
           LOJA_PUBLIC_URL: https://deploy-preview-9--idygrafica.netlify.app/
         run: node scripts/loja/public-browser.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
           name: loja-inicio-previas-e-testes
           path: .preview/loja/
   published:
     if: github.ref == 'refs/heads/main'
+    concurrency:
+      group: loja-verificacao-publica-main
+      cancel-in-progress: true
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '24'
+          package-manager-cache: false
       - name: Gerar o mesmo HTML inicial do build Netlify
         run: node scripts/seo-technical/build-catalog.mjs
       - name: Verificar o site oficial após publicação autorizada
@@ -70,7 +75,7 @@ jobs:
         env:
           LOJA_PUBLIC_URL: https://idygrafica.com.br/
         run: node scripts/loja/public-browser.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
           name: loja-inicio-publicacao-verificada
