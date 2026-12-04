@@ -1,0 +1,367 @@
+{
+  "axeVersion": "4.14.1",
+  "sourceCommit": "f2091a0",
+  "description": "Dívida de acessibilidade observada na versão aprovada, antes de alterar o runner. Somente a combinação exata página, largura, regra, impacto e seletor é conhecida. Revise e remova os registros à medida que corrigir o site; não adicione exceções para deixar o CI verde.",
+  "findings": [
+    {
+      "path": "/blocos-personalizados",
+      "rule": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": [
+        ".view-product"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/brindes-personalizados",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        "#copos-garrafas > .ed-label"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/brindes-personalizados",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        ".ed-finishing-grid > div:nth-child(1) > .ed-label"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/comunicacao-visual",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        "#ambientes > .container > .ed-section-heading > div > .ed-label"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/cortes-especiais",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        ".ct-project-grid > div:nth-child(1) > .ed-label"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/cortes-especiais",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        ".ct-project-options > div:nth-child(2) > .ed-number"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/cortes-especiais",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        "div:nth-child(1) > .ed-number"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/criacao-sites",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        ".demo-campaign > .demo-eyebrow"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/criacao-sites",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        ".demo-catalog-head > .demo-eyebrow"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/criacao-sites",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        ".wb-brand-browser > .wb-browser-bar > span"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/criacao-sites",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        ".wb-brand-tag > strong"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/criacao-sites",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        ".wb-format-preview[aria-hidden=\"true\"] > .demo-institucional.web-demo > .demo-split > div:nth-child(1) > .demo-eyebrow"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/criacao-sites",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        ".wb-laptop-shell > .device-screen[data-demo-screen=\"\"] > .demo-institucional.web-demo > .demo-split > div:nth-child(1) > .demo-eyebrow"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/criacao-sites",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        ".wb-laptop-shell > .wb-browser-bar > span"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/criacao-sites",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        ".wb-phone > .device-screen[data-demo-screen=\"\"] > .demo-institucional.web-demo > .demo-split > div:nth-child(1) > .demo-eyebrow"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/criacao-sites",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        ".wb-tablet > .device-screen[data-demo-screen=\"\"] > .demo-institucional.web-demo > .demo-split > div:nth-child(1) > .demo-eyebrow"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/criacao-sites",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        "div:nth-child(2) > .ed-label"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/criacao-sites",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        "li:nth-child(1) > .wb-step-number"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/criacao-sites",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        "li:nth-child(2) > .wb-step-number"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/criacao-sites",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        "li:nth-child(3) > .wb-step-number"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/criacao-sites",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        "li:nth-child(4) > .wb-step-number"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/dtf-personalizacao",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        "#dtf-textil > .ed-label"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/dtf-personalizacao",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        "article:nth-child(1) > .dtf-product-number[aria-hidden=\"true\"]"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/dtf-personalizacao",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        "article:nth-child(2) > .dtf-product-number[aria-hidden=\"true\"]"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/dtf-personalizacao",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        "article:nth-child(2) > .ed-label"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/impressao-de-apostilas",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        ".ed-finishing-grid > div:nth-child(1) > .ed-label"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/impressos",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        "#organizacao > .container > .ed-section-heading > div > .ed-label"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/livros-digitais",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        ".ed-finishing-grid > div:nth-child(1) > .ed-label"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/pastas-digitais-simples",
+      "rule": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": [
+        ".view-product"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    },
+    {
+      "path": "/servicos",
+      "rule": "color-contrast",
+      "impact": "serious",
+      "target": [
+        "#marca-visual > .container > .ed-section-heading > div > .ed-label"
+      ],
+      "widths": [
+        390,
+        1440
+      ]
+    }
+  ]
+}

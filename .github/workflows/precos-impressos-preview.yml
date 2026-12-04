@@ -10,31 +10,26 @@ on:
       - scripts/loja/cart.test.mjs
       - PRECOS_IMPRESSOS_REVISAO.md
       - .github/workflows/precos-impressos-preview.yml
-  push:
-    branches: [main]
-    paths:
-      - index.html
-      - assets/loja/**
-      - scripts/approved-prices/**
-      - .github/workflows/precos-impressos-preview.yml
 permissions:
   contents: read
 jobs:
   preview:
-    if: github.head_ref == 'codex/precos-impressos-receituarios' || github.ref == 'refs/heads/main'
+    # Auditoria da proposta original; a versão atual é verificada em site-checks.yml.
+    if: github.head_ref == 'codex/precos-impressos-receituarios'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       CHROMIUM_PATH: /usr/bin/google-chrome
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '24'
+          package-manager-cache: false
       - name: Conferir 82 cenários de cálculo e regressões
         run: |
           node scripts/loja/cart.test.mjs
@@ -45,20 +40,12 @@ jobs:
       - name: Preparar navegador isolado
         run: npm install --prefix .preview-tools --ignore-scripts --no-package-lock --no-audit --no-fund playwright@1.55.0
       - name: Conferir preços, criação, carrinho e WhatsApp na prévia
-        if: github.event_name == 'pull_request'
         env:
           PREVIEW_ORIGIN: https://deploy-preview-${{ github.event.pull_request.number }}--idygrafica.netlify.app
         run: node scripts/approved-prices/browser.mjs
-      - name: Conferir preços aprovados no site oficial
-        if: github.event_name == 'push'
-        env:
-          VERIFY_ORIGIN: https://idygrafica.com.br
-        run: node scripts/approved-prices/browser.mjs
       - name: Conferir os produtos digitais e páginas existentes
-        env:
-          VERIFY_ORIGIN: ${{ github.event_name == 'push' && 'https://idygrafica.com.br' || '' }}
         run: node scripts/digital-products/browser.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
           name: precos-impressos-previas-e-testes

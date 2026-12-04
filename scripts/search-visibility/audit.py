@@ -46,6 +46,13 @@ def fetch(url,agent='IDY-ReadOnly-SEO-Audit/1.0'):
 def main():
  output=Path(sys.argv[1]if len(sys.argv)>1 else'.preview/search-visibility/public-audit.json');output.parent.mkdir(parents=True,exist_ok=True)
  sitemap=fetch(ORIGIN+'/sitemap.xml');robots=fetch(ORIGIN+'/robots.txt');urls=[n.text for n in ET.fromstring(sitemap['body']).iter()if n.tag.endswith('loc')];policy=urllib.robotparser.RobotFileParser();policy.parse(robots['body'].splitlines());agents={'normal':'IDY-ReadOnly-SEO-Audit/1.0','Googlebot':'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)','OAI-SearchBot':'Mozilla/5.0 (compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot)'}
+ official_host=urlparse(ORIGIN).netloc
+ if not urls or len({u.rstrip('/') for u in urls if u})!=len(urls):raise ValueError('Sitemap vazio ou com URLs duplicadas')
+ for url in urls:
+  target=urlparse(url)
+  if target.scheme!='https' or target.netloc!=official_host or target.query or target.fragment:raise ValueError('Sitemap contém URL fora da forma oficial: '+url)
+ def html_alias(url):
+  return url+'index.html' if url.endswith('/') else url+'.html'
  jobs=[(url,name,ua)for url in urls for name,ua in agents.items()]
  def probe(job):
   url,name,ua=job;r=fetch(url,ua);doc=Document(r['body']);return(url,name,{'status':r['status'],'finalUrl':r.get('finalUrl'),'xRobotsTag':next((v for k,v in r['headers'].items()if k.lower()=='x-robots-tag'),None),'robotsAllowed':policy.can_fetch(name,url),'sourceSha256':hashlib.sha256(r['body'].encode()).hexdigest(),**doc.summary()},doc)
@@ -68,7 +75,7 @@ def main():
   if r['status']!=200:broken.append({'to':url,'status':r['status'],'reason':'destino não acessível'})
  aliases=[]
  with concurrent.futures.ThreadPoolExecutor(max_workers=5)as pool:
-  for url,r in zip(urls,pool.map(lambda u:fetch(u.rstrip('/')+'.html'if u!=ORIGIN+'/'else ORIGIN+'/index.html'),urls)):aliases.append({'url':url,'statusAfterRedirects':r['status'],'finalUrl':r.get('finalUrl')})
+  for url,r in zip(urls,pool.map(lambda u:fetch(html_alias(u)),urls)):aliases.append({'url':url,'statusAfterRedirects':r['status'],'finalUrl':r.get('finalUrl')})
  resources=sorted({urljoin(url,p)for url,doc in documents.items()for p in doc.resources if p and urlparse(urljoin(url,p)).netloc==urlparse(ORIGIN).netloc});resource_results=[]
  with concurrent.futures.ThreadPoolExecutor(max_workers=5)as pool:
   for url,r in zip(resources,pool.map(fetch,resources)):resource_results.append({'url':url,'status':r['status'],'contentType':next((v for k,v in r['headers'].items()if k.lower()=='content-type'),None)})
