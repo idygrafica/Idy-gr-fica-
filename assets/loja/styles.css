@@ -177,3 +177,84 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Campanha sazonal da página inicial; não interfere no catálogo ou no carrinho. */
+.year-end-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: .65rem 1.5rem;
+  margin: .8rem 0 1rem;
+  padding: clamp(.8rem, 2vw, 1.35rem);
+  border-left: .35rem solid #a6eea7;
+  border-radius: .9rem;
+  background: #052750;
+  color: #fff;
+}
+.year-end-banner h2 {
+  margin: 0 0 .3rem;
+  color: #fff;
+  font-size: clamp(1rem, 2.2vw, 1.55rem);
+  line-height: 1.22;
+}
+.year-end-banner p {
+  margin: 0;
+  color: #e3efff;
+  font-size: clamp(.875rem, 1.5vw, 1rem);
+  line-height: 1.4;
+}
+.year-end-banner .year-end-banner-cta {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: .5rem .85rem;
+  border: 2px solid transparent;
+  border-radius: .6rem;
+  background: #a6eea7;
+  color: #052750;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.year-end-banner .year-end-banner-cta:hover { background: #cff6ce; }
+.year-end-banner .year-end-banner-cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .year-end-banner { grid-template-columns: minmax(0, 1fr); }
+  .year-end-banner .year-end-banner-cta { justify-self: start; max-width: 100%; }
+}
+
+.year-end-menu-row {
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+}
+.year-end-menu-row .categories {
+  flex:1 1 auto;
+  min-width:0;
+  width:auto;
+  margin:0;
+}
+.year-end-menu-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  min-height:44px;
+  padding:.4rem .65rem;
+  border-radius:.4rem;
+  background:#e8f5ea;
+  color:#052750;
+  font-size:.75rem;
+  font-weight:700;
+  text-align:center;
+}
+.year-end-menu-link:hover { background:#d2eed6; }
+.year-end-menu-link:focus-visible { outline:2px solid #052750; outline-offset:1px; }
+@media (max-width:600px) {
+  .year-end-menu-row {gap:.35rem;}
+  .year-end-menu-link {max-width:42%;padding-inline:.45rem;}
+}
