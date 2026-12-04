@@ -59,9 +59,9 @@ export function whatsappUrl(cart) {
     i.totalCents===null ? 'Preço a confirmar: solicito orçamento.' : `${i.product.id==='cartoes'?'Por lote de '+i.option.label:'Unitário'}: ${money(i.option.priceCents)}. Total: ${money(i.totalCents)}.`
   ].join('\n'))];
   if(artworks.length)lines.push('Criação da arte (uma vez por arte, não por unidade):',...artworks.map(a=>`${a.reference}: ${money(a.priceCents)}.`),`Subtotal de criação: ${money(artworkTotalCents)}. Criação complexa sob orçamento.`);
-  if (items.some(i=>i.totalCents!==null)||artworks.length) lines.push(`${pending?'Subtotal dos itens com preço aprovado':'Total dos itens'}: ${money(knownTotalCents)}.`);
+  if (items.some(i=>i.totalCents!==null)||artworks.length) lines.push(`${pending?'Subtotal dos itens com valor calculado':'Total dos itens'}: ${money(knownTotalCents)}.`);
   if (pending) lines.push('Os itens sob orçamento não estão incluídos nesse subtotal. Aguardo os valores e a confirmação da equipe.');
-  if(items.some(i=>i.artwork))lines.push('Total final: '+(pending?'sob consulta; produção ainda sem preço aprovado.':money(knownTotalCents))+ ' Envio dos arquivos pelo atendimento no WhatsApp.');
+  if(items.some(i=>i.artwork))lines.push('Total final: '+(pending?'sob consulta; a equipe confirma o valor da produção.':money(knownTotalCents))+ ' Envio dos arquivos pelo atendimento no WhatsApp.');
   lines.push('Solicitação sem cobrança ou pagamento automático.');
   return 'https://wa.me/5551981687562?text='+encodeURIComponent(lines.join('\n\n'));
 }

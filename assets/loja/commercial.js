@@ -11,7 +11,7 @@ export function commercialArtwork(card){
 }
 function breakdown(item){
  const i=itemDetails(item),s=summarize([item]);
- return `<div><span>Valor unitário${i.product.id==='pastas'?' por pasta':i.option.quantityTotals?' por bloco':' por folha'}</span><strong>${i.option.priceCents===null?'Sob consulta':money(i.option.priceCents)}</strong></div><div><span>Subtotal do produto</span><strong>${i.totalCents===null?'Sob consulta':money(i.totalCents)}</strong></div>${i.artwork?`<div><span>Criação da arte</span><strong>${money(s.artworkTotalCents)}</strong></div>`:''}<div><span>Total ${s.pending?'final':'da configuração'}</span><strong>${s.pending?'Sob consulta':money(s.knownTotalCents)}</strong></div>${s.pending?'<p>Quantidade ou especificação sob consulta. Não há preço de produção aprovado para esta seleção.</p>':''}${s.artworkTotalCents?'<p>A mesma arte identificada no carrinho é cobrada uma única vez. Criação complexa depende de orçamento.</p>':''}`;
+ return `<div><span>Valor unitário${i.product.id==='pastas'?' por pasta':i.option.quantityTotals?' por bloco':' por folha'}</span><strong>${i.option.priceCents===null?'Sob consulta':money(i.option.priceCents)}</strong></div><div><span>Subtotal do produto</span><strong>${i.totalCents===null?'Sob consulta':money(i.totalCents)}</strong></div>${i.artwork?`<div><span>Criação da arte</span><strong>${money(s.artworkTotalCents)}</strong></div>`:''}<div><span>Total ${s.pending?'final':'da configuração'}</span><strong>${s.pending?'Sob consulta':money(s.knownTotalCents)}</strong></div>${s.pending?'<p>A equipe confirma o valor de produção para esta quantidade ou especificação.</p>':''}${s.artworkTotalCents?'<p>A mesma arte identificada no carrinho é cobrada uma única vez. Criação complexa depende de orçamento.</p>':''}`;
 }
 export function renderCommercialControls(p){
  if(!commercialProduct(p))return '';
@@ -28,7 +28,7 @@ export function installCommercialControls(){
   try{
    const item={productId:p.id,optionId:option.id,quantity:q,artwork:commercialArtwork(card)},i=itemDetails(item);
    card.querySelector('.commercial-totals').innerHTML=breakdown(item);card.querySelector('.price strong').innerHTML=i.option.priceCents===null?'Sob consulta':money(i.option.priceCents)+`<small>/${p.id==='pastas'?'pasta':option.quantityTotals?'bloco':'folha'}</small>`;
-   card.querySelector('.price>small').textContent=p.id==='pastas'?'Preço da tiragem selecionada · outras quantidades sob consulta':option.quantityTotals?'50 folhas por bloco · valor da tiragem selecionada':p.id==='a3'?'Preço por folha da opção selecionada':'Especificação sob consulta';
+   card.querySelector('.price>small').textContent=p.id==='pastas'?'Preço da tiragem selecionada · outras quantidades sob consulta':option.quantityTotals?'50 folhas por bloco · valor da tiragem selecionada':p.id==='a3'?option.label:'Especificação sob consulta';
    card.querySelector('[data-add]').textContent=i.totalCents===null?'Solicitar orçamento':'Adicionar ao carrinho';
   }catch(error){card.querySelector('.commercial-totals').textContent=error.message;}
  }
