@@ -17,18 +17,18 @@ try{
   await page.goto(origin,{waitUntil:'networkidle'});await page.waitForSelector('[data-product="a3"]');
   assert.equal(await page.locator('.product').count(),10);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  for(const selector of ['.brand img','.mascot','.printer'])assert(await page.locator(selector).evaluate(el=>el.complete&&el.naturalWidth>0));
+  for(const selector of ['.brand img','.hero-print-photo'])assert(await page.locator(selector).evaluate(el=>el.complete&&el.naturalWidth>0));
   const details=page.locator('[data-product="a3"] .product-details');
   if(await details.count()&&await details.getAttribute('open')===null)await details.locator('summary').click();
   await page.locator('#qty-a3').fill('3');await page.locator('[data-add="a3"]').click();
   if(width===390)await page.locator('.cart-toggle').click();
-  assert.match(await page.locator('#cart-totals').innerText(),/9,00/);
+  assert.match(await page.locator('#cart-totals').innerText(),/13,50/);
   const popup=context.waitForEvent('page');await page.locator('#checkout').click();const whatsapp=await popup;await whatsapp.waitForLoadState();
-  const target=new URL(whatsapp.url());assert.equal(target.hostname,'wa.me');assert.equal(target.pathname,'/5551981687562');assert.match(target.searchParams.get('text'),/Total: R\$\s9,00/);await whatsapp.close();
+  const target=new URL(whatsapp.url());assert.equal(target.hostname,'wa.me');assert.equal(target.pathname,'/5551981687562');assert.match(target.searchParams.get('text'),/Total: R\$\s13,50/);await whatsapp.close();
   await page.locator('#clear-cart').click();if(width===390)await page.keyboard.press('Escape');
   await page.locator('#option-a3').selectOption('duplex');await page.locator('#qty-a3').fill('100');await page.locator('[data-add="a3"]').click();
-  if(width===390)await page.locator('.cart-toggle').click();assert.match(await page.locator('#cart-totals').innerText(),/600,00/);
-  assert.deepEqual(errors,[]);report.push({width,publicUrl:origin,products:10,front3Cents:900,duplex100Cents:60000,whatsappClickVerified:true,realMessagesSent:0,javascriptErrors:errors});
+  if(width===390)await page.locator('.cart-toggle').click();assert.match(await page.locator('#cart-totals').innerText(),/700,00/);
+  assert.deepEqual(errors,[]);report.push({width,publicUrl:origin,products:10,front3Cents:1350,duplex100Cents:70000,whatsappClickVerified:true,realMessagesSent:0,javascriptErrors:errors});
   await context.close();
  }
  await writeFile('.preview/loja/public-browser.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));

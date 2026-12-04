@@ -19,7 +19,7 @@ test('itens sob orçamento não recebem preço fictício nem viram total fechado
  const cart=addItem(addItem([],'a3','frente',3),'adesivos','personalizado',1);const summary=summarize(cart);
  assert.equal(summary.knownTotalCents,1350);assert.equal(summary.pending,1);assert.equal(summary.items[1].totalCents,null);
  const text=new URL(whatsappUrl(cart)).searchParams.get('text');
- assert.match(text,/Subtotal dos itens com preço aprovado/);assert.match(text,/Preço a confirmar/);assert.doesNotMatch(text,/85,00|94,00/);
+ assert.match(text,/Subtotal dos itens com valor calculado/);assert.match(text,/Preço a confirmar/);assert.doesNotMatch(text,/85,00|94,00/);
 });
 test('carrinho guarda apenas IDs e quantidades, nunca aceita preço injetado no armazenamento',()=>{
  const cart=restoreCart(JSON.stringify([{productId:'a3',optionId:'frente',quantity:3,priceCents:1,totalCents:1}]));

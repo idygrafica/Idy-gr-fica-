@@ -2,50 +2,60 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://idygrafica.com.br/</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://idygrafica.com.br/servicos</loc>
   </url>
   <url>
     <loc>https://idygrafica.com.br/impressos</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://idygrafica.com.br/comunicacao-visual</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://idygrafica.com.br/cortes-especiais</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://idygrafica.com.br/livros-digitais</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://idygrafica.com.br/criacao-sites</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://idygrafica.com.br/portfolio</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://idygrafica.com.br/sobre</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://idygrafica.com.br/contato</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://idygrafica.com.br/impressoes-rapidas</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://idygrafica.com.br/impressoes-do-dia-a-dia</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
-  <url><loc>https://idygrafica.com.br/dtf-personalizacao</loc></url>
-  <url><loc>https://idygrafica.com.br/blocos-personalizados</loc></url>
-  <url><loc>https://idygrafica.com.br/pastas-digitais-simples</loc></url>
+  <url><loc>https://idygrafica.com.br/dtf-personalizacao</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://idygrafica.com.br/blocos-personalizados</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://idygrafica.com.br/pastas-digitais-simples</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://idygrafica.com.br/impressao-de-apostilas</loc></url>
   <url>
     <loc>https://idygrafica.com.br/pedido-de-impressao</loc>
   </url>
   <url>
     <loc>https://idygrafica.com.br/receituario-controlado/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
 </urlset>

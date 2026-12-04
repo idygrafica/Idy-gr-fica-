@@ -38,8 +38,8 @@ test('lotes de tiragens diferentes e outros produtos mantêm opções e totais s
  cart=addItem(cart,'a3','frente',3);
  const summary=summarize(cart);
  assert.equal(summary.items.length,3);
- assert.equal(summary.knownTotalCents,23800);
- assert.equal(summary.items[2].totalCents,900);
+ assert.equal(summary.knownTotalCents,24250);
+ assert.equal(summary.items[2].totalCents,1350);
 });
 test('não aceita tiragens inventadas nem preços enviados pelo navegador',()=>{
  assert.throws(()=>itemDetails({productId:'cartoes',optionId:'200',quantity:1}));
