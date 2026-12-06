@@ -103,3 +103,60 @@
  .campanha-page .campanha-kits, .campanha-page .campanha-grade-produtos {grid-template-columns: minmax(0,1fr)}
  .campanha-page .campanha-hero .ed-button {width: 100%}
 }
+
+/* Vitrine sazonal: as imagens ilustrativas não alteram as opções do orçamento. */
+.campanha-page .campanha-hero .campanha-foto-wrap {
+  border: 1px solid #a5a482;
+  box-shadow: 0 20px 56px #03142065;
+}
+.campanha-page .campanha-kits {gap: clamp(16px, 2.5vw, 28px)}
+.campanha-page .campanha-kit,
+.campanha-page .campanha-kit:nth-child(3) {
+  background: #fff;
+  border: 1px solid var(--campanha-linha);
+  border-radius: 19px;
+  box-shadow: 0 10px 28px #102e5010;
+  overflow: hidden;
+  padding: 0;
+  align-items: stretch;
+}
+.campanha-page .campanha-kit-foto {margin: 0; background: #f6f2e9}
+.campanha-page .campanha-kit-foto img {display: block; width: 100%; height: auto}
+.campanha-page .campanha-kit-foto figcaption {
+  color: #34483f;
+  padding: .5rem clamp(16px, 3vw, 28px);
+  font-size: .8rem;
+  line-height: 1.4;
+}
+.campanha-page .campanha-kit-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding: clamp(17px, 3vw, 29px);
+}
+.campanha-page .campanha-kit-copy .ed-button {margin-top: auto; background: #006039; color: #fff}
+.campanha-page .campanha-kit-copy > p:last-of-type {margin-bottom: 1.15rem}
+.campanha-page .campanha-kit-copy .ed-button:hover {background: #004a2c}
+.campanha-page .campanha-kit-copy .ed-button:focus-visible {outline-color: #102e50}
+.campanha-page .campanha-sob-medida {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 30px;
+  border: 1px solid var(--campanha-linha);
+  border-radius: 15px;
+  background: #eef6f2;
+  padding: clamp(17px, 3vw, 29px);
+  margin-top: 24px;
+}
+.campanha-page .campanha-sob-medida h3 {margin: 0 0 .45rem}
+.campanha-page .campanha-sob-medida p {margin: 0; max-width: 64ch}
+.campanha-page .campanha-sob-medida a {flex-shrink: 0}
+@media(max-width: 760px) {
+  .campanha-page .campanha-sob-medida {align-items: flex-start; flex-direction: column}
+}
+@media(max-width: 550px) {
+  .campanha-page .campanha-kit-copy .ed-button,
+  .campanha-page .campanha-sob-medida .ed-button {width: 100%; justify-content: center; text-align: center}
+}
