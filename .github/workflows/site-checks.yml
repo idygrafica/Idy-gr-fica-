@@ -28,8 +28,10 @@ jobs:
         run: node --test scripts/loja/*.test.mjs scripts/approved-prices/*.test.mjs scripts/digital-products/*.test.mjs scripts/pastas-prices/*.test.mjs
       - name: Conferir rotas, redirecionamentos e respostas locais
         run: node --test scripts/seo-technical/server.test.mjs scripts/search-visibility/source.test.mjs
-      - name: Gerar o catálogo como no Netlify
-        run: node scripts/seo-technical/build-catalog.mjs
+      - name: Gerar e conferir o artefato público como no Netlify
+        run: |
+          node scripts/seo-technical/build-public.mjs
+          node --test scripts/seo-technical/public-artifact.test.mjs
       - name: Conferir SEO técnico atual sem comparar uma proposta antiga
         run: node scripts/search-visibility/source.mjs
       - name: Instalar automação e verificador de acessibilidade

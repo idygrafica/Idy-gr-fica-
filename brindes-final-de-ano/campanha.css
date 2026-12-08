@@ -160,3 +160,14 @@
   .campanha-page .campanha-kit-copy .ed-button,
   .campanha-page .campanha-sob-medida .ed-button {width: 100%; justify-content: center; text-align: center}
 }
+
+/* Atalhos e composição comparável sem mudar a oferta dos kits. */
+.campanha-page .campanha-kit-atalhos { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 0; }
+.campanha-page .campanha-kit-atalhos a { display:inline-flex; align-items:center; min-height:44px; padding:.4rem .85rem; border:1px solid #c3d8cd; border-radius:8px; color:#075637; background:#f3f8f5; font-weight:700; text-decoration:underline; text-underline-offset:.18em; }
+.campanha-page .campanha-kit-atalhos a:hover { background:#e1efe7; }
+.campanha-page .campanha-kit-itens { width:100%; margin:.1rem 0 .8rem; padding:.65rem .85rem .65rem 1.85rem; border-radius:8px; background:#edf6f1; color:#102e50; line-height:1.45; font-weight:650; }
+.campanha-page .campanha-kit-itens li+li { margin-top:.18rem; }
+.campanha-page .campanha-kit-uso { margin-bottom:.55rem; }
+.campanha-page .campanha-kit-opcao { font-size:.93rem; }
+.campanha-page .campanha-prova { margin:1.15rem 0; }
+.campanha-page .campanha-prova a { color:#075637; text-decoration:underline; text-underline-offset:.2em; }

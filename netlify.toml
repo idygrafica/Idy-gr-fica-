@@ -1,6 +1,6 @@
 [build]
-  command = "node scripts/seo-technical/build-catalog.mjs"
-  publish = "."
+  command = "node scripts/seo-technical/build-public.mjs"
+  publish = ".idy-public"
 
 [[redirects]]
   from = "/receituario-controlado/index.html"
