@@ -33,3 +33,16 @@
 /* Mesma moldura para fotos de trabalhos, sem cortar o material. */
 .idy-work-grid article { display: flex; flex-direction: column; }
 .idy-work-grid article a { margin-top: auto; padding-top: .5rem; }
+
+.idy-portfolio-atalhos { display:flex; flex-wrap:wrap; gap:.55rem; margin:1rem 0 0; }
+.idy-portfolio-atalhos a { display:inline-flex; align-items:center; min-height:44px; padding:.45rem .8rem; background:#eaf5ee; color:#07562c; border:1px solid #a9c6b3; border-radius:.55rem; font-weight:700; text-decoration:underline; text-underline-offset:.18em; }
+.idy-portfolio-atalhos a:hover { background:#d9eee0; }
+.idy-portfolio-grupo { scroll-margin-top:6rem; }
+.idy-portfolio-grupo .idy-work-grid { margin-top:1.15rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); }
+.idy-portfolio-grupo .idy-work-grid article { border:1px solid #d6e1e8; min-width:0; }
+.idy-portfolio-grupo .idy-work-grid article > div { display:flex; flex:1; flex-direction:column; align-items:flex-start; }
+.idy-portfolio-tipo { margin:.85rem 1rem .25rem; color:#07562c; font-size:.8rem; font-weight:700; }
+.idy-portfolio-grupo .idy-work-grid h3 { margin-block:.15rem .4rem; }
+.idy-portfolio-grupo .idy-work-grid p { margin-block:0 .4rem; }
+.idy-portfolio-orcamento a { display:inline-block; min-height:44px; margin:.35rem .5rem .35rem 0; padding:.55rem .85rem; border-radius:.55rem; background:#07562c; color:#fff; font-weight:700; text-decoration:underline; text-underline-offset:.18em; }
+@media (min-width:1050px){ .idy-portfolio-grupo .idy-work-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
