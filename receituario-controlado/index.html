@@ -160,6 +160,42 @@
 <style>
 .rx-anvisa26 .rx-guide-subtitle{font-size:clamp(1.05rem,2vw,1.35rem);color:#174d35;margin:.5rem 0}.rx-anvisa26 .rx-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}.rx-anvisa26 .rx-grid figure{display:flex;flex-direction:column;gap:12px}.rx-anvisa26 .rx-grid figcaption{display:flex;flex-direction:column;flex:1;min-width:0}.rx-anvisa26 .rx-model-thumb{width:100%;aspect-ratio:4/3;padding:8px;display:grid;place-items:center;box-sizing:border-box;background:#edf4ef;border:1px solid #d3ded8;border-radius:8px;min-width:0}.rx-anvisa26 .rx-model-thumb img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;max-height:160px}.rx-anvisa26 .rx-model-links{margin-top:auto;padding-top:8px}@media(max-width:1020px){.rx-anvisa26 .rx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.rx-anvisa26 .rx-grid{grid-template-columns:1fr}.rx-anvisa26 .rx-grid figure{display:grid;grid-template-columns:minmax(92px,35%) minmax(0,1fr);align-items:center;gap:10px}.rx-anvisa26 .rx-model-thumb{aspect-ratio:1;padding:4px}}
 </style>
+<style id="rx-mobile-layout">
+@media (max-width: 700px) {
+ .rx-page main > .container, .rx-page .ed-hero-grid, .rx-page .ed-features > .container, .rx-page .rx-anvisa26 { width: min(calc(100% - 32px), 38rem); margin-inline: auto; min-width: 0; }
+ .rx-page .ed-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+ .rx-page .ed-intro { display: flex; flex-direction: column; gap: 12px; text-align: center; min-width: 0; }
+ .rx-page .ed-intro > * { margin-block: 0; }
+ .rx-page .ed-intro .ed-label { justify-content: center; }
+ .rx-page .ed-intro h1 { font-size: clamp(1.85rem, 7.6vw, 2.85rem); line-height: 1.11; text-wrap: balance; margin-inline: auto; }
+ .rx-page .ed-intro .ed-lead { max-width: 30ch; margin-inline: auto; text-wrap: balance; line-height: 1.35; }
+ .rx-page .ed-intro .rx-whatsapp { order: 1; width: 100%; max-width: 32rem; margin-inline: auto; }
+ .rx-page .rx-whatsapp .ed-button { width: 100%; min-height: 52px; justify-content: center; padding-inline: 12px; text-align: center; }
+ .rx-page .rx-whatsapp .rx-wa-label { flex: 0 1 auto; }
+ .rx-page .ed-intro > .rx-jump { order: 2; width: 100%; max-width: 32rem; margin-inline: auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+ .rx-page .ed-intro > p:not(.ed-label):not(.ed-lead) { order: 3; text-align: start; line-height: 1.5; }
+ .rx-page .rx-jump a { min-height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; font-size: .88rem; padding-inline: 8px; overflow-wrap: anywhere; }
+ .rx-page .ed-hero-photo { margin-inline: auto; width: min(100%, 28rem); text-align: center; min-width: 0; }
+ .rx-page .rx-visual .ed-brand-sign { position: static; width: fit-content; margin: 0 auto 10px; }
+ .rx-page .rx-preview { width: min(100%, 17rem); margin-inline: auto; }
+ .rx-page .ed-material-nav, .rx-page .rx-price-grid, .rx-page .rx-services { grid-template-columns: minmax(0, 1fr); }
+ .rx-page .ed-material-nav a { min-height: 44px; }
+ .rx-page .rx-price-card { min-width: 0; }
+ .rx-page .rx-price-table th, .rx-page .rx-price-table td { padding: .48rem .35rem; }
+ .rx-page .rx-anvisa26 { padding: clamp(12px, 3.9vw, 26px); }
+ .rx-page .rx-anvisa26 > header { text-align: center; }
+ .rx-page .rx-anvisa26 > header h2 { max-width: 22ch; margin-inline: auto; text-wrap: balance; }
+ .rx-page .rx-anvisa26 .rx-jump { flex-wrap: wrap; justify-content: center; }
+ .rx-page .rx-anvisa26 .rx-grid { grid-template-columns: minmax(0, 1fr); }
+ .rx-page .rx-anvisa26 .rx-grid figure { display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 1fr); align-items: center; gap: 10px; padding: 12px; }
+ .rx-page .rx-anvisa26 .rx-model-thumb { min-width: 0; width: 100%; aspect-ratio: 1; padding: 4px; }
+ .rx-page .rx-anvisa26 .rx-model-links a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+ .rx-page .rx-anvisa26 summary { box-sizing: border-box; min-height: 44px; padding-block: 8px; }
+ .rx-page .rx-anvisa26 .rx-cta { min-height: 44px; box-sizing: border-box; max-width: 100%; text-align: center; }
+ .rx-page .rx-anvisa26 #modelo-anvisa-orcamento { text-align: center; }
+ .rx-page main [id] { scroll-margin-top: 1rem; }
+}
+</style>
 </head>
 <body class="editorial-page rx-page"><a class="ed-skip" href="#conteudo">Ir para o conteúdo</a><div class="topbar"><div class="container"><span>Atendimento em Porto Alegre e região</span><span>WhatsApp: (51) 98168-7562 · idygrafica@gmail.com</span></div></div>
 <header class="nav" data-nav-compact><div class="container"><a class="logo" href="/"><img alt="IDY Gráfica" src="/assets/logo-idy-grafica-480.webp"/></a><nav class="navlinks" id="site-menu"><a class="" href="/">Início</a><a class="" href="/sobre">Sobre a IDY</a><div class="nav-service-group"><a class="" href="/servicos">Serviços</a><details class="nav-service-menu"><summary aria-label="Abrir submenu de serviços"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="nav-service-links"><a href="/impressoes-do-dia-a-dia">Impressões do Dia a Dia</a><a href="/impressoes-rapidas">Impressões Rápidas</a><a href="/brindes-personalizados">Brindes personalizados</a><a href="/brindes-final-de-ano/">Brindes de final de ano</a></div></details></div><a class="" href="/criacao-sites">Criação de Sites</a><a class="" href="/portfolio">Portfólio</a><a class="" href="/contato">Contato</a></nav><div class="header-quick-links"><a class="cta cta-ai" href="https://atendimento-idy.netlify.app" target="_blank" rel="noopener" aria-labelledby="header-ai-title header-ai-note"><span class="cta-ai-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 18.5 3.5 21v-4.8A8.8 8.8 0 0 1 3 13.3C3 8.7 7 5 12 5s9 3.7 9 8.3-4 8.2-9 8.2c-1.8 0-3.5-.5-5-1.3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="13" r="1" fill="currentColor"/><circle cx="12" cy="13" r="1" fill="currentColor"/><circle cx="15.5" cy="13" r="1" fill="currentColor"/></svg></span><span class="cta-ai-copy"><strong id="header-ai-title">Orçamento com IA</strong> <small id="header-ai-note">Atendimento online agora</small></span><span class="cta-ai-arrow" aria-hidden="true"></span></a><a class="header-map" href="https://www.google.com/maps/place/IDY+Gr%C3%A1fica/@-30.0193134,-51.1633067,17z/data=!3m1!4b1!4m6!3m5!1s0x95197764bd0fc383:0xc1aabc86c4e5da73!8m2!3d-30.0193134!4d-51.1633067!16s%2Fg%2F11yt5w_z33?entry=ttu" target="_blank" rel="noopener" aria-label="Localização da gráfica no Google Maps (abre em nova aba)"><span aria-hidden="true"><svg width="17" height="20" viewBox="0 0 24 28" fill="none" focusable="false"><defs><linearGradient id="header-map-pin-colors" x1="1" y1="2" x2="23" y2="25" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4285f4"/><stop offset="37%" stop-color="#4285f4"/><stop offset="37%" stop-color="#34a853"/><stop offset="60%" stop-color="#34a853"/><stop offset="60%" stop-color="#fbbc04"/><stop offset="76%" stop-color="#fbbc04"/><stop offset="76%" stop-color="#ea4335"/></linearGradient></defs><path fill="url(#header-map-pin-colors)" d="M12 1a9.5 9.5 0 0 0-9.5 9.5c0 5.7 6.6 9.7 8.4 15.5a1.15 1.15 0 0 0 2.2 0c1.8-5.8 8.4-9.8 8.4-15.5A9.5 9.5 0 0 0 12 1Z"/><circle cx="12" cy="10.5" r="3.5" fill="white"/></svg></span><span class="header-map-label">Localização da gráfica</span></a></div><button class="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></div></header>
