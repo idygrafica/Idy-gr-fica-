@@ -193,7 +193,12 @@
  .rx-page .rx-anvisa26 summary { box-sizing: border-box; min-height: 44px; padding-block: 8px; }
  .rx-page .rx-anvisa26 .rx-cta { min-height: 44px; box-sizing: border-box; max-width: 100%; text-align: center; }
  .rx-page .rx-anvisa26 #modelo-anvisa-orcamento { text-align: center; }
- .rx-page main [id] { scroll-margin-top: 1rem; }
+ .rx-page .nav[data-nav-compact] > .container { display: grid; grid-template-columns: minmax(0, 1fr) 44px; width: 100%; padding-inline: 16px; gap: 8px; }
+ .rx-page .nav[data-nav-compact] .mobile-menu-toggle { grid-column: 2; grid-row: 1; justify-self: end; align-items: center; width: 44px; height: 44px; }
+ .rx-page .nav[data-nav-compact] .header-quick-links { grid-column: 1 / -1; grid-row: 2; justify-self: center; margin: 0; max-width: 100%; }
+ .rx-page .ed-intro > p:not(.ed-label):not(.ed-lead) { margin-block: 0; }
+ .rx-page main [id] { scroll-margin-top: 10rem; }
+ .rx-page .rx-anvisa26 #modelo-anvisa-regras > a, .rx-page .rx-anvisa26 .rx-sources a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 </style>
 </head>
