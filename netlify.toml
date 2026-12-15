@@ -138,3 +138,9 @@
   to = "/brindes-final-de-ano/"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/comandas.html"
+  to = "/comandas"
+  status = 301
+  force = true
