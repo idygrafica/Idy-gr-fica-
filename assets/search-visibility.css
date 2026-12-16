@@ -117,7 +117,8 @@ body :is(h1, h2, h3, h4, h5, h6) {
 }
 
 html body h1 {
-  font-weight: 850;
-  letter-spacing: -.045em;
+  /* Prioridade sobre ajustes locais antigos; só afeta os títulos principais. */
+  font-weight: 850 !important;
+  letter-spacing: -.045em !important;
   overflow-wrap: anywhere;
 }
