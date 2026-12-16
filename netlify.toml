@@ -144,3 +144,21 @@
   to = "/comandas"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/comandas-restaurantes.html"
+  to = "/comandas-restaurantes"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/comandas-postos-de-gasolina.html"
+  to = "/comandas-postos-de-gasolina"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/comandas-pizzarias.html"
+  to = "/comandas-pizzarias"
+  status = 301
+  force = true
