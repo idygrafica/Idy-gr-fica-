@@ -110,3 +110,14 @@
 @media (max-width: 720px) {
   .prescription-service { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Tipografia editorial IDY: a abertura de Impressões Rápidas é a referência. */
+body :is(h1, h2, h3, h4, h5, h6) {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+html body h1 {
+  font-weight: 850;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
