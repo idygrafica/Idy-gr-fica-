@@ -122,3 +122,85 @@ html body h1 {
   letter-spacing: -.045em !important;
   overflow-wrap: anywhere;
 }
+
+
+/* Cabeçalhos de abertura IDY — referência: Livros Digitais e Receituários.
+   A classe se aplica exclusivamente ao H1 principal, sem alterar títulos de
+   produtos, formulários, tabelas, cartões ou demais seções. */
+html body h1.idy-hero-title {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: clamp(38px,4.1vw,60px) !important;
+  font-weight: 850 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.045em !important;
+  color: #092a52 !important;
+  text-align: left !important;
+  margin-inline: 0 !important;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
+}
+html body h1.idy-hero-title > .idy-hero-accent {
+  display: block;
+  color: #078447 !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  letter-spacing: inherit !important;
+  line-height: inherit !important;
+  margin: 0 !important;
+  font-style: normal;
+}
+html body .ed-intro:has(h1.idy-hero-title) {
+  text-align: left;
+  min-width: 0;
+}
+html body .ed-intro:has(h1.idy-hero-title) .ed-label {
+  text-align: left;
+  justify-content: flex-start;
+}
+html body .ed-intro:has(h1.idy-hero-title) .ed-lead {
+  font-size: 23px;
+  line-height: 1.4;
+  font-weight: 700;
+  text-align: left;
+  margin-inline: 0;
+  max-width: 510px;
+}
+@media (max-width:800px) {
+  html body h1.idy-hero-title { font-size: 39px !important; }
+  html body .ed-intro:has(h1.idy-hero-title) .ed-lead { font-size: 20px; }
+}
+@media (max-width:620px) {
+  html body h1.idy-hero-title { font-size: clamp(34px,9.7vw,46px) !important; }
+  html body .ed-intro:has(h1.idy-hero-title) .ed-lead { font-size: 21px; }
+}
+/* Os antigos fundos escuros somente nas aberturas passam a um fundo claro,
+   preservando contraste para o azul-marinho e o verde do título. */
+html body .pagehero:has(h1.idy-hero-title) {
+  background: #fff;
+  color: #092a52;
+  border-bottom: 1px solid #dce5ed;
+}
+html body .pagehero:has(h1.idy-hero-title) .eyebrow { color: #066839; }
+html body .pagehero:has(h1.idy-hero-title) p { color: #4c5d6e; }
+html body.order-page .intro:has(h1.idy-hero-title) {
+  background: #fff;
+  color: #092a52;
+  border: 1px solid #dce5ed;
+  min-width: 0;
+}
+html body.order-page .intro:has(h1.idy-hero-title) .location { color:#066839; }
+html body.order-page .intro:has(h1.idy-hero-title) .note { color:#4c5d6e; }
+html body.order-page .intro:has(h1.idy-hero-title) > p > a {color:#073a78;text-decoration:underline;}
+html body.order-page .intro:has(h1.idy-hero-title) .folio-controls button {background:#edf4f8;color:#092a52;}
+html body.order-page .intro:has(h1.idy-hero-title) .folio-controls button:hover {background:#dce9f2;color:#092a52;}
+html body.campanha-page .campanha-hero:has(h1.idy-hero-title) {
+  background:#fff;
+  color:#092a52;
+}
+html body.campanha-page .campanha-hero:has(h1.idy-hero-title) .campanha-kicker {color:#066839;}
+html body.campanha-page .campanha-hero:has(h1.idy-hero-title) :is(.campanha-lead,.campanha-prazo,figcaption) {color:#4c5d6e;}
+html body.campanha-page .campanha-hero:has(h1.idy-hero-title) .campanha-mais {color:#073a78;}
+html body.campanha-page .campanha-hero:has(h1.idy-hero-title) .campanha-botao:focus-visible {outline-color:#092a52;}
+html body.campanha-page .campanha-slogan {font-size:clamp(18px,2vw,23px);font-weight:700;line-height:1.4;color:#092a52;margin:0 0 1rem;}
