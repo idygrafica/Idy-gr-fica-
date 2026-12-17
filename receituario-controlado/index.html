@@ -165,11 +165,11 @@
 @media (max-width: 700px) {
  .rx-page main > .container, .rx-page .ed-hero-grid, .rx-page .ed-features > .container, .rx-page .rx-anvisa26 { width: min(calc(100% - 32px), 38rem); margin-inline: auto; min-width: 0; }
  .rx-page .ed-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
- .rx-page .ed-intro { display: flex; flex-direction: column; gap: 12px; text-align: center; min-width: 0; }
+ .rx-page .ed-intro { display: flex; flex-direction: column; gap: 12px; text-align: left; min-width: 0; }
  .rx-page .ed-intro > * { margin-block: 0; }
- .rx-page .ed-intro .ed-label { justify-content: center; }
- .rx-page .ed-intro h1 { font-size: clamp(1.85rem, 7.6vw, 2.85rem); line-height: 1.11; text-wrap: balance; margin-inline: auto; }
- .rx-page .ed-intro .ed-lead { max-width: 30ch; margin-inline: auto; text-wrap: balance; line-height: 1.35; }
+ .rx-page .ed-intro .ed-label { justify-content: flex-start; }
+ .rx-page .ed-intro h1 { margin-inline: 0; text-wrap: wrap; }
+ .rx-page .ed-intro .ed-lead { max-width: 510px; margin-inline: 0; text-wrap: wrap; line-height: 1.4; }
  .rx-page .ed-intro .rx-whatsapp { order: 1; width: 100%; max-width: 32rem; margin-inline: auto; }
  .rx-page .rx-whatsapp .ed-button { width: 100%; min-height: 52px; justify-content: center; padding-inline: 12px; text-align: center; }
  .rx-page .rx-whatsapp .rx-wa-label { flex: 0 1 auto; }
@@ -203,12 +203,16 @@
 }
 </style>
 <style id="rx-title-treatment">
-.rx-page .ed-intro #ed-title { line-height: 1.08; }
-.rx-page .ed-intro #ed-title .rx-title-primary { display: block; color: inherit; font-size: clamp(1.9rem, 4.2vw, 3.45rem); letter-spacing: -.042em; }
-.rx-page .ed-intro #ed-title .rx-title-place { display: block; color: #08734e; font-size: clamp(1.04rem, 2.03vw, 1.64rem); line-height: 1.28; font-weight: 650; letter-spacing: -.012em; margin-top: .42em; }
-@media (max-width: 700px) {
- .rx-page .ed-intro #ed-title .rx-title-primary { font-size: clamp(1.45rem, 7.3vw, 2.7rem); }
- .rx-page .ed-intro #ed-title .rx-title-place { font-size: clamp(1rem, 4.5vw, 1.35rem); }
+.rx-page .ed-intro #ed-title { font-size: clamp(38px,4.1vw,60px); line-height: 1.08; letter-spacing: -.045em; font-weight: 850; text-align: left; }
+.rx-page .ed-intro #ed-title .rx-title-primary,
+.rx-page .ed-intro #ed-title .rx-title-place { display: block; font-size: inherit; font-weight: inherit; line-height: inherit; letter-spacing: inherit; margin: 0; }
+.rx-page .ed-intro #ed-title .rx-title-primary { color: inherit; }
+.rx-page .ed-intro #ed-title .rx-title-place { color: var(--ed-green); }
+@media (max-width: 800px) {
+ .rx-page .ed-intro #ed-title { font-size: 39px; }
+}
+@media (max-width: 620px) {
+ .rx-page .ed-intro #ed-title { font-size: clamp(34px,9.7vw,46px); }
 }
 </style>
 <style id="rx-visual-harmony">
@@ -229,9 +233,9 @@
 .rx-page main .ed-label,.rx-page main .ed-number,.rx-page .rx-anvisa26 .rx-kicker,.rx-page .rx-anvisa26 figcaption span {font-weight:650;letter-spacing:.075em;}
 .rx-page .ed-hero {background:#fff;padding-bottom:clamp(28px,4vw,52px);}
 .rx-page .ed-hero-grid {gap:clamp(24px,4vw,56px);}
-.rx-page .ed-intro #ed-title .rx-title-primary {font-size:clamp(1.8rem,3.7vw,3rem);font-weight:800;letter-spacing:-.035em;line-height:1.15;}
-.rx-page .ed-intro #ed-title .rx-title-place {font-size:clamp(1.05rem,1.9vw,1.45rem);font-weight:750;line-height:1.35;}
-.rx-page .ed-intro .ed-lead {font-size:clamp(1.1rem,1.8vw,1.35rem);font-weight:500;line-height:1.48;max-width:40ch;}
+.rx-page .ed-intro .ed-lead {font-size:23px;font-weight:700;line-height:1.4;max-width:510px;}
+@media(max-width:800px){.rx-page .ed-intro .ed-lead {font-size:20px;}}
+@media(max-width:620px){.rx-page .ed-intro .ed-lead {font-size:21px;}}
 .rx-page .ed-intro>p:not(.ed-label):not(.ed-lead) {font-size:1rem;line-height:1.65;color:var(--rx-muted);margin-bottom:16px;}
 .rx-page .ed-hero-photo {border:1px solid var(--rx-line);border-radius:16px;overflow:hidden;background:var(--rx-soft);}
 .rx-page .rx-visual {background:var(--rx-soft);padding:clamp(16px,3vw,30px);}
@@ -302,9 +306,7 @@
 }
 @media(max-width:700px){
  .rx-page .ed-intro {gap:12px;}
- .rx-page .ed-intro #ed-title .rx-title-primary {font-size:clamp(1.75rem,6.8vw,2.5rem);}
  .rx-page .ed-intro>p:not(.ed-label):not(.ed-lead) {margin:0;max-width:60ch;}
- .rx-page .ed-intro .ed-lead {max-width:32ch;}
  .rx-page .ed-hero-photo {margin-inline:auto;width:100%;}
  .rx-page .rx-preview {width:min(100%,200px);}
  .rx-page .rx-visual {padding:14px;}
@@ -334,7 +336,7 @@
     <div class="container ed-hero-grid">
       <div class="ed-intro">
         <p class="ed-label"><span></span> IDY GRÁFICA · PARA PROFISSIONAIS DE SAÚDE</p>
-        <h1 id="ed-title"><span class="rx-title-primary">Receituário controlado</span> <span class="rx-title-place">Impressão em Porto Alegre</span></h1>
+        <h1 id="ed-title"><span class="rx-title-primary">Impressão de receituário controlado</span> <span class="rx-title-place">em Porto Alegre</span></h1>
         <p class="ed-lead">Receituários personalizados e impressão para médicos e consultórios, inclusive em pequenas tiragens.</p>
         <p>A IDY é uma gráfica especializada em impressos médicos em Porto Alegre. Imprimimos blocos comuns, receita branca em duas vias e notificações azul e amarela sob consulta. Atendemos médicos, dentistas, veterinários, clínicas e consultórios.</p>
         <p><strong>Para pedir orçamento:</strong> informe o tipo de receituário e a quantidade. Se já tiver a arte, envie só o formulário em branco, sem dados de pacientes.</p>
