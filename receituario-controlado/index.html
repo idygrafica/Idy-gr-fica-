@@ -203,6 +203,10 @@
 }
 </style>
 <style id="rx-title-treatment">
+.rx-order-details { margin-block: 12px 20px; border: 1px solid #cddde7; border-radius: 12px; padding: 12px 16px; background: #f8fbff; }
+.rx-order-details > summary { min-height: 28px; padding-block: 6px; font-weight: 750; color: #092a52; cursor: pointer; }
+.rx-order-details > summary:focus-visible { outline: 3px solid #078447; outline-offset: 4px; }
+.rx-order-details > .prescription-steps { margin-bottom: 4px; }
 .rx-page .ed-intro #ed-title { font-size: clamp(38px,4.1vw,60px); line-height: 1.08; letter-spacing: -.045em; font-weight: 850; text-align: left; }
 .rx-page .ed-intro #ed-title .rx-title-primary,
 .rx-page .ed-intro #ed-title .rx-title-place { display: block; font-size: inherit; font-weight: inherit; line-height: inherit; letter-spacing: inherit; margin: 0; }
@@ -337,12 +341,11 @@
       <div class="ed-intro">
         <p class="ed-label"><span></span> IDY GRÁFICA · PARA PROFISSIONAIS DE SAÚDE</p>
         <h1 id="ed-title"><span class="rx-title-primary">Impressão de receituário controlado</span> <span class="rx-title-place">em Porto Alegre</span></h1>
-        <p class="ed-lead">Receituários personalizados e impressão para médicos e consultórios, inclusive em pequenas tiragens.</p>
-        <p>A IDY é uma gráfica especializada em impressos médicos em Porto Alegre. Imprimimos blocos comuns, receita branca em duas vias e notificações azul e amarela sob consulta. Atendemos médicos, dentistas, veterinários, clínicas e consultórios.</p>
-        <p><strong>Para pedir orçamento:</strong> informe o tipo de receituário e a quantidade. Se já tiver a arte, envie só o formulário em branco, sem dados de pacientes.</p>
+        <p class="ed-lead">Do bloco comum à receita controlada, inclusive em pequenas tiragens.</p>
         <div class="rx-whatsapp"><a class="ed-button" href="https://wa.me/5551981687562?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20or%C3%A7amento%20para%20impress%C3%A3o%20de%20receitu%C3%A1rios.%20Vou%20informar%20o%20tipo%20de%20formul%C3%A1rio%20e%20a%20quantidade%20de%20blocos." target="_blank" rel="noopener noreferrer"><span class="rx-wa-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.7A8.5 8.5 0 0 1 8 19.2l-4.5 1.3 1.3-4.3a8.5 8.5 0 1 1 15.7-4.5Z"/><path d="M9.2 8.2c-.7.1-1 .9-.8 1.6.6 2.2 2.4 4 4.5 4.7.7.2 1.5-.1 1.8-.7l.3-.6-2-1-.6.7c-1-.4-1.9-1.3-2.3-2.2l.6-.6-.9-2Z"/></svg></span><span class="rx-wa-label">Orçar meu receituário pelo WhatsApp</span></a></div>
-        <p>Atendimento online. Retirada combinada no Passo da Areia, perto do Iguatemi.</p>
         <nav class="rx-jump" aria-label="Atalhos de impressão"><a href="#precos-receituario-comum">Ver preços dos blocos comuns</a><a href="#modelos-anvisa-2026">Ver modelos Anvisa 2026</a></nav>
+        <p><strong>Para orçar:</strong> informe o tipo e a quantidade. Se tiver o modelo, envie o formulário em branco, sem dados de pacientes.</p>
+        <p>Atendimento online. Retirada combinada no Passo da Areia, perto do Iguatemi.</p>
       </div>
       <figure class="ed-hero-photo">
         <div class="rx-visual"><div class="ed-brand-sign"><img src="/assets/logo-idy-grafica-480.webp" alt="IDY Gráfica" width="150" height="90"></div><div class="rx-preview"><img src="/assets/loja/produtos/receita-branca-referencia-2026.webp" alt="Foto de referência de receita branca de controle especial, sem preenchimento de paciente" width="1000" height="1332" fetchpriority="high"></div></div>
@@ -374,11 +377,14 @@
   </section>
   <section class="ed-section container rx-order" aria-labelledby="rx-order">
     <p class="ed-label">ORIENTAÇÕES PARA PROFISSIONAIS</p><h2 id="rx-order">Como pedir a impressão de um talonário de receita médica</h2>
-    <ol class="prescription-steps">
+    <details class="rx-order-details">
+      <summary>Ver documentos e orientações de impressão</summary>
+      <ol class="prescription-steps">
           <li><strong>Informe o tipo e a tiragem.</strong> Diga qual receituário precisa e quantos blocos ou talonários deseja. Se já tiver a arte ou o formulário em branco, encaminhe o arquivo sem dados de pacientes.</li>
           <li><strong>Para Notificação de Receita, solicite a numeração antes de imprimir.</strong> Em Porto Alegre, a primeira solicitação é feita pelo Protocolo Virtual da Prefeitura e gera um processo SEI. Siga o procedimento da Vigilância para novas solicitações e informe à gráfica a faixa autorizada para impressão. <a href="https://prefeitura.poa.br/carta-de-servicos/receituarios">Veja o procedimento da Vigilância Sanitária de Porto Alegre</a>.</li>
           <li><strong>Confirme os detalhes de produção.</strong> A IDY não emite receitas, não concede numeração e não fornece talonário controlado sem a comprovação exigida. A gráfica confere os dados com o profissional ou a instituição e, para novas impressões, usa os <a href="https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/controlados/sncr/receituario-fisico">modelos físicos vigentes da Anvisa</a>. Para produtos de uso veterinário sujeitos a controle especial, confirme a documentação aplicável com o prescritor e consulte também a <a href="https://www.gov.br/agricultura/pt-br/assuntos/insumos-agropecuarios/insumos-pecuarios/produtos-veterinarios/cadastro-de-medicos-veterinarios">orientação do MAPA</a>.</li>
-        </ol>
+      </ol>
+    </details>
     <h3>Onde imprimir receita controlada perto do Iguatemi?</h3>
     <p>Se você procura uma gráfica para receita controlada em Porto Alegre, peça orçamento à IDY pelo WhatsApp. A retirada é combinada na Passagem da Luz, 845, no Passo da Areia, perto do Iguatemi e do Bourbon Country, após confirmação do pedido pronto. Atendemos também clínicas e consultórios da Zona Norte de Porto Alegre, incluindo Jardim Europa, Vila Ipiranga, Boa Vista e Três Figueiras. Para outras cidades do Rio Grande do Sul, consulte as opções de envio. Veja <a href="/contato">localização e canais de atendimento</a>.</p>
     <div class="rx-whatsapp"><a class="ed-button" href="https://wa.me/5551981687562?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20or%C3%A7amento%20para%20impress%C3%A3o%20de%20receitu%C3%A1rios.%20Vou%20informar%20o%20tipo%20de%20formul%C3%A1rio%20e%20a%20quantidade%20de%20blocos." target="_blank" rel="noopener noreferrer"><span class="rx-wa-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.7A8.5 8.5 0 0 1 8 19.2l-4.5 1.3 1.3-4.3a8.5 8.5 0 1 1 15.7-4.5Z"/><path d="M9.2 8.2c-.7.1-1 .9-.8 1.6.6 2.2 2.4 4 4.5 4.7.7.2 1.5-.1 1.8-.7l.3-.6-2-1-.6.7c-1-.4-1.9-1.3-2.3-2.2l.6-.6-.9-2Z"/></svg></span><span class="rx-wa-label">Peça seu orçamento pelo WhatsApp</span></a></div>
