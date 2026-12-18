@@ -19,7 +19,7 @@ await cp('assets',output+'/assets',{
  filter: path=>!path.split('/').some(name=>name.startsWith('.')) &&
   !/\.(zip|tar|gz|7z|bak|md|env|log)$/i.test(path)
 });
-const campaignAssets=(await readdir('brindes-final-de-ano')).filter(file=>/^[a-z0-9-]+\.css$/.test(file));
+const campaignAssets=(await readdir('brindes-final-de-ano')).filter(file=>/^[a-z0-9-]+\.(css|webp)$/.test(file));
 for(const file of campaignAssets)
  await cp('brindes-final-de-ano/'+file,output+'/brindes-final-de-ano/'+file);
 console.log('Artefato público: '+pages.length+' páginas e recursos do site, sem backups nem relatórios internos.');
