@@ -30,9 +30,15 @@
 .idy-vitrine-abertura{margin:14px 0 12px;width:100%}
 .idy-vitrine-abertura img{display:block;width:100%;height:auto;object-fit:contain}
 .idy-vitrine-imagem{position:relative;width:100%}
-.idy-vitrine-livro{position:absolute;z-index:1;display:block;left:38.6%;top:78.2%;width:19%;height:13.4%;min-height:24px;border-radius:4px;cursor:pointer;text-decoration:none;touch-action:manipulation}
-.idy-vitrine-livro:hover,.idy-vitrine-livro:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #268500; background:rgba(90,170,35,.13)}
+.idy-vitrine-hotspot{position:absolute;z-index:1;display:block;min-width:24px;min-height:24px;border-radius:4px;cursor:pointer;text-decoration:none;touch-action:manipulation}
+.idy-vitrine-hotspot:hover,.idy-vitrine-hotspot:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #268500;background:rgba(90,170,35,.13)}
+.idy-vitrine-livro{left:38.6%;top:78.2%;width:19%;height:13.4%}
+.idy-vitrine-banner{left:34.5%;top:33.6%;width:13.6%;height:26.5%}
+.idy-vitrine-caneta{left:72%;top:75.5%;width:4.7%;height:10.8%}
+.idy-vitrine-garrafa{left:73.5%;top:44.8%;width:14.5%;height:16.9%}
 .idy-vitrine-abertura figcaption{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 12px;color:#173b24;background:#f0f7ef;border:1px solid #c7dfc8;border-radius:8px;font-size:1rem;line-height:1.45;text-align:center;padding:10px 14px;margin-top:8px}
+.idy-vitrine-orientacao{font-weight:700}
+.idy-vitrine-atalhos{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 12px}
 .idy-vitrine-instrucao{color:#195a2b;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .idy-vitrine-instrucao:hover{color:#113f1e}.idy-vitrine-instrucao:focus-visible{outline:2px solid #28743e;outline-offset:4px;border-radius:3px}
 .idy-vitrine-contexto{font-size:.8rem;color:#526259}
@@ -53,9 +59,12 @@
     <figure class="idy-vitrine-abertura" aria-label="Vitrine virtual da IDY Gráfica">
       <div class="idy-vitrine-imagem">
         <img src="/assets/loja/idy-vitrine-3d.webp" width="1672" height="941" fetchpriority="high" decoding="async" alt="Vitrine virtual ilustrativa da IDY Gráfica, com livros, catálogos, receituários, comandas, cartões, brindes, banners, adesivos e comunicação visual.">
-        <a class="idy-vitrine-livro" href="/livros-digitais" title="Impressão de livros" aria-label="Conheça a impressão de livros da IDY Gráfica"></a>
+        <a class="idy-vitrine-hotspot idy-vitrine-livro" href="/livros-digitais" title="Impressão de livros" aria-label="Conheça a impressão de livros da IDY Gráfica"></a>
+        <a class="idy-vitrine-hotspot idy-vitrine-banner" href="/comunicacao-visual#banners" title="Banners, faixas e lonas" aria-label="Conheça os banners, faixas e lonas da IDY Gráfica"></a>
+        <a class="idy-vitrine-hotspot idy-vitrine-caneta" href="/brindes-personalizados#canetas" title="Canetas personalizadas" aria-label="Conheça as canetas personalizadas da IDY Gráfica"></a>
+        <a class="idy-vitrine-hotspot idy-vitrine-garrafa" href="/brindes-personalizados#copos-garrafas" title="Garrafas personalizadas" aria-label="Conheça as garrafas personalizadas da IDY Gráfica"></a>
       </div>
-      <figcaption><a class="idy-vitrine-instrucao" href="/livros-digitais">Clique ou toque no livro aberto da vitrine para acessar a página de livros. <span aria-hidden="true">↗</span></a><span class="idy-vitrine-contexto">Vitrine virtual ilustrativa · Atendimento online</span></figcaption>
+      <figcaption><span class="idy-vitrine-orientacao">Clique ou toque no produto desejado na vitrine para acessar sua página:</span><nav class="idy-vitrine-atalhos" aria-label="Produtos interativos da vitrine"><a class="idy-vitrine-instrucao" href="/livros-digitais">Livros</a><a class="idy-vitrine-instrucao" href="/comunicacao-visual#banners">Banners</a><a class="idy-vitrine-instrucao" href="/brindes-personalizados#canetas">Canetas</a><a class="idy-vitrine-instrucao" href="/brindes-personalizados#copos-garrafas">Garrafas</a></nav><span class="idy-vitrine-contexto">Vitrine virtual ilustrativa · Atendimento online</span></figcaption>
     </figure>
     <aside class="year-end-banner" aria-labelledby="year-end-banner-title">
       <div class="year-end-banner-copy">
