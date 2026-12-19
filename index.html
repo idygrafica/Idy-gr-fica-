@@ -29,6 +29,9 @@
 <style>@media(min-width:1100px){.idy-featured-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}</style><style id="idy-vitrine-3d-css">
 .idy-vitrine-abertura{margin:14px 0 12px;width:100%}
 .idy-vitrine-abertura img{display:block;width:100%;height:auto;object-fit:contain}
+.idy-vitrine-imagem{position:relative;width:100%}
+.idy-vitrine-livro{position:absolute;z-index:1;display:block;left:38.6%;top:78.2%;width:19%;height:13.4%;min-height:24px;border-radius:4px;cursor:pointer;text-decoration:none;touch-action:manipulation}
+.idy-vitrine-livro:hover,.idy-vitrine-livro:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #268500; background:rgba(90,170,35,.13)}
 .idy-vitrine-abertura figcaption{color:#526259;font-size:.8rem;line-height:1.4;text-align:right;padding:5px 0 0}
 @media(max-width:760px){.idy-vitrine-abertura{margin-top:10px;margin-bottom:8px}.idy-vitrine-abertura figcaption{font-size:.73rem;text-align:center}}
 </style>
@@ -45,8 +48,11 @@
   <nav class="category-bar" aria-label="Navegação da loja"><div class="wrap year-end-menu-row"><div class="categories" id="categories"></div><a class="year-end-menu-link" href="/brindes-final-de-ano/">Brindes de final de ano</a></div></nav>
   <main class="wrap">
     <figure class="idy-vitrine-abertura" aria-label="Vitrine virtual da IDY Gráfica">
-      <img src="/assets/loja/idy-vitrine-3d.webp" width="1672" height="941" fetchpriority="high" decoding="async" alt="Vitrine virtual ilustrativa da IDY Gráfica, com livros, catálogos, receituários, comandas, cartões, brindes, banners, adesivos e comunicação visual.">
-      <figcaption>Vitrine virtual ilustrativa · Atendimento online</figcaption>
+      <div class="idy-vitrine-imagem">
+        <img src="/assets/loja/idy-vitrine-3d.webp" width="1672" height="941" fetchpriority="high" decoding="async" alt="Vitrine virtual ilustrativa da IDY Gráfica, com livros, catálogos, receituários, comandas, cartões, brindes, banners, adesivos e comunicação visual.">
+        <a class="idy-vitrine-livro" href="/livros-digitais" title="Impressão de livros" aria-label="Conheça a impressão de livros da IDY Gráfica"></a>
+      </div>
+      <figcaption>Vitrine virtual ilustrativa · Atendimento online · Toque no livro aberto para conhecer as opções de impressão.</figcaption>
     </figure>
     <aside class="year-end-banner" aria-labelledby="year-end-banner-title">
       <div class="year-end-banner-copy">
