@@ -70,7 +70,7 @@ try{
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Rolagem horizontal: '+width);
    const broken=await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src));assert.deepEqual(broken,[]);
-   const photos=await page.locator('.sv-approved-photo').evaluateAll(els=>els.map(e=>getComputedStyle(e).backgroundImage));assert(photos.length===2&&photos.every(x=>x.includes('referencia-aprovada.jpg')));
+   assert.deepEqual(await page.locator('.sv-product-photo img').evaluateAll(imgs=>imgs.map(x=>x.getAttribute('src'))),['/assets/loja/produtos/cartoes.webp','/assets/loja/produtos/brindes.webp']);
    for(const a of await page.locator('main a[href*="wa.me"]').all())assert.equal(new URL(await a.getAttribute('href')).pathname,'/5551981687562');
    const [popup]=await Promise.all([ctx.waitForEvent('page'),page.locator('.ed-button').first().click()]);await popup.waitForLoadState('domcontentloaded');assert.equal(new URL(popup.url()).hostname,'wa.me');await popup.close();
    for(const href of await page.locator('main a').evaluateAll(as=>as.map(a=>a.getAttribute('href')))){if(href.startsWith('#'))assert.equal(await page.locator('[id="'+href.slice(1)+'"]').count(),1);if(href.startsWith('/'))assert.equal((await page.request.get(origin+href)).status(),200);}

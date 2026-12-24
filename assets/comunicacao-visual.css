@@ -10,7 +10,7 @@
 .communication-page .cv-pilates img{object-position:50% 47%}
 .communication-page .cv-print img{object-fit:contain;transform:rotate(180deg);background:#f0f3f7}
 .communication-page .cv-signage img{object-fit:contain;background:#f0f3f7}
-.communication-page .cv-approved-photo{background-image:url('/assets/loja/referencia-aprovada.jpg');background-repeat:no-repeat;background-size:595% auto;background-position:23.6% 78.1%;background-color:#f1f2f3}
+
 .communication-page .cv-environments{padding:64px 0;background:#f3f7fa;border-top:1px solid #dce5ed;border-bottom:1px solid #dce5ed;scroll-margin-top:110px}
 .communication-page .cv-gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
 .communication-page .cv-gallery figure{margin:0;border:1px solid #dce5ed;grid-column:span 2;background:#f3f7fa;overflow:hidden}
@@ -36,7 +36,7 @@
 .communication-page .cv-steps p{font-size:15px;color:#e0eaf7;margin-bottom:0}
 .communication-page .cv-availability{font-size:13px!important;border-left:3px solid var(--ed-green);padding-left:14px;margin-top:26px}
 @media(max-width:1100px){.communication-page .ed-hero-grid{gap:30px}.communication-page .ed-material-nav{gap:12px}.communication-page .ed-material-nav a{font-size:13px}.communication-page .cv-gallery img{height:225px}.communication-page .cv-steps{gap:24px}}
-@media(max-width:800px){.communication-page #cv-title{font-size:39px}.communication-page .ed-hero-grid{gap:24px}.communication-page .ed-hero-image>img{height:350px}.communication-page .ed-material-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.communication-page .ed-material-nav>span{grid-column:1 / -1}.communication-page .ed-service{grid-template-columns:1fr 1.15fr}.communication-page .ed-service-image{height:100%;min-height:320px;aspect-ratio:auto}.communication-page .cv-approved-photo{align-self:center;width:100%;height:auto;min-height:0;aspect-ratio:1.64}.communication-page .cv-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.communication-page .cv-gallery figure,.communication-page .cv-gallery figure:nth-child(n+4){grid-column:auto}.communication-page .cv-gallery figure:last-child{grid-column:1 / -1}.communication-page .cv-video{gap:28px}.communication-page .cv-steps{grid-template-columns:1fr;gap:20px}.communication-page .cv-steps h3{margin-top:8px}}
+@media(max-width:800px){.communication-page #cv-title{font-size:39px}.communication-page .ed-hero-grid{gap:24px}.communication-page .ed-hero-image>img{height:350px}.communication-page .ed-material-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.communication-page .ed-material-nav>span{grid-column:1 / -1}.communication-page .ed-service{grid-template-columns:1fr 1.15fr}.communication-page .ed-service-image{height:100%;min-height:320px;aspect-ratio:auto}.communication-page .cv-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.communication-page .cv-gallery figure,.communication-page .cv-gallery figure:nth-child(n+4){grid-column:auto}.communication-page .cv-gallery figure:last-child{grid-column:1 / -1}.communication-page .cv-video{gap:28px}.communication-page .cv-steps{grid-template-columns:1fr;gap:20px}.communication-page .cv-steps h3{margin-top:8px}}
 @media(max-width:620px){.communication-page #cv-title{font-size:clamp(34px,9.8vw,45px)}.communication-page .ed-hero-grid{grid-template-columns:1fr}.communication-page .ed-hero-image>img{height:260px}.communication-page .ed-material-nav{grid-template-columns:minmax(0,1fr);gap:10px}.communication-page .ed-material-nav a{font-size:15px;padding:12px 14px;min-width:0}.communication-page .ed-service{display:flex}.communication-page .ed-service-image{height:auto;min-height:0;aspect-ratio:1.64}.communication-page .cv-environments{padding:42px 0}.communication-page .cv-gallery{grid-template-columns:1fr;gap:22px}.communication-page .cv-gallery img{height:250px}.communication-page .cv-gallery figcaption{font-size:15px}.communication-page .cv-video{grid-template-columns:1fr;gap:24px}.communication-page .cv-process{padding:40px 0}.communication-page .ed-quote .ed-button{font-size:11px}}
 
 /* Destaque interativo de banners: da ilustração ao vídeo real de produção. */
@@ -50,3 +50,8 @@
 .communication-page #impressao-em-producao{scroll-margin-top:125px}
 @media (hover:hover) and (pointer:fine){.communication-page .cv-banner-link:hover img{transform:scale(1.045)}.communication-page .cv-banner-link:hover .cv-banner-play{background:#092a52;border-color:#9becae}}
 @media (prefers-reduced-motion:reduce){.communication-page .cv-banner-link img{transition:none}.communication-page .cv-banner-link:hover img{transform:none}}
+
+/* Vídeo real da produção, enquadrado para o cartão sem esticar ou cortar o arquivo. */
+.communication-page .ed-service-image.ed-production-video{width:100%;height:auto;min-height:0;aspect-ratio:768 / 470;align-self:center;background:#15231c;scroll-margin-top:115px}
+.communication-page .ed-production-video video{display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:768 / 470}
+.communication-page .ed-service-content .ed-production-caption{font-weight:700;font-size:13px;color:#216332;margin:0 0 12px}

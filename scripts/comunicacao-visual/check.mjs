@@ -63,10 +63,10 @@ try{
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Rolagem horizontal: '+width);
    const broken=await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src));assert.deepEqual(broken,[]);
-   const photos=await page.locator('.cv-approved-photo').evaluateAll(els=>els.map(e=>getComputedStyle(e).backgroundImage));assert(photos.length===1&&photos.every(x=>x.includes('referencia-aprovada.jpg')));
+   assert.equal(await page.locator('#adesivos video source').getAttribute('src'),'/assets/producao-idy/recorte-adesivos-maquina-idy.mp4');
 
    assert.equal(await page.locator('.cv-gallery figure').count(),5,'Preservar cinco fotografias da galeria');
-   const video=page.locator('video');assert.equal(await video.count(),1);
+   const video=page.locator('video').filter({has: page.locator('source[src="/assets/fachadas-trabalhos-idy.mp4"]')});assert.equal(await video.count(),1);
    assert.equal(await video.evaluate(v=>v.controls&&v.playsInline&&!v.autoplay),true);
    assert.equal(await video.locator('source').getAttribute('src'),'/assets/fachadas-trabalhos-idy.mp4');
    const mediaResponse=await page.request.head(origin+'/assets/fachadas-trabalhos-idy.mp4');assert.equal(mediaResponse.status(),200);
@@ -74,7 +74,7 @@ try{
    assert.equal(await video.evaluate(v=>v.error),null);
    const ids=await page.locator('[id]').evaluateAll(els=>els.map(e=>e.id));assert.equal(new Set(ids).size,ids.length,'ID duplicado');
    assert.match(await page.locator('#placas p').innerText(),/confirma a disponibilidade/);
-   assert.match(await page.locator('#adesivos p').innerText(),/dependem de confirmação/);
+   assert.match(await page.locator('#adesivos p:not(.ed-production-caption)').first().innerText(),/dependem de confirmação/);
    for(const a of await page.locator('main a[href*="wa.me"]').all())assert.equal(new URL(await a.getAttribute('href')).pathname,'/5551981687562');
    const [popup]=await Promise.all([ctx.waitForEvent('page'),page.locator('.ed-button').first().click()]);await popup.waitForURL('https://wa.me/**',{waitUntil:'domcontentloaded'});assert.equal(new URL(popup.url()).hostname,'wa.me');await popup.close();
    for(const href of await page.locator('main a').evaluateAll(as=>as.map(a=>a.getAttribute('href')))){if(href.startsWith('#'))assert.equal(await page.locator('[id="'+href.slice(1)+'"]').count(),1);if(href.startsWith('/')){const response=await page.request.get(origin+href);assert.equal(response.status(),200);if(href.includes('#'))assert((await response.text()).includes('id="'+href.split('#')[1]+'"'),'Produto de destino ausente no HTML inicial');}}

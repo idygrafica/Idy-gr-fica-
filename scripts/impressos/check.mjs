@@ -63,7 +63,7 @@ try{
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Rolagem horizontal: '+width);
    const broken=await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src));assert.deepEqual(broken,[]);
-   const photos=await page.locator('.ip-approved-photo').evaluateAll(els=>els.map(e=>getComputedStyle(e).backgroundImage));assert(photos.length===4&&photos.every(x=>x.includes('referencia-aprovada.jpg')));
+   assert.equal(await page.locator('.ip-product-photo img').getAttribute('src'),'/assets/loja/produtos/blocos.webp');
    for(const a of await page.locator('main a[href*="wa.me"]').all())assert.equal(new URL(await a.getAttribute('href')).pathname,'/5551981687562');
    const [popup]=await Promise.all([ctx.waitForEvent('page'),page.locator('.ed-button').first().click()]);await popup.waitForURL('https://wa.me/**',{waitUntil:'domcontentloaded'});assert.equal(new URL(popup.url()).hostname,'wa.me');await popup.close();
    for(const href of await page.locator('main a').evaluateAll(as=>as.map(a=>a.getAttribute('href')))){if(href.startsWith('#'))assert.equal(await page.locator('[id="'+href.slice(1)+'"]').count(),1);if(href.startsWith('/')){const response=await page.request.get(origin+href);assert.equal(response.status(),200);if(href.includes('#'))assert((await response.text()).includes('id="'+href.split('#')[1]+'"'),'Produto de destino ausente no HTML inicial');}}

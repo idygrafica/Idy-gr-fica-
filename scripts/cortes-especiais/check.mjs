@@ -97,8 +97,8 @@ try{
     return {controls,duration:v.duration,readyState:v.readyState,error:v.error?.code??null};
    });
    assert(videoInfo.controls&&videoInfo.readyState>=1&&videoInfo.duration>0&&videoInfo.error===null,'Controles ou metadados do vídeo inválidos');
-   assert.match(await video.locator('source').getAttribute('src'),/recorte-adesivos-redondos\.mp4$/);
-   const photos=await page.locator('.ct-approved-photo').evaluateAll(els=>els.map(e=>getComputedStyle(e).backgroundImage));assert(photos.length===1&&photos.every(x=>x.includes('referencia-aprovada.jpg')));
+   assert.match(await video.locator('source').getAttribute('src'),/recorte-adesivos-maquina-idy\.mp4$/);
+   assert.equal(await page.locator('.ct-product-photo img').getAttribute('src'),'/assets/loja/produtos/adesivos.webp');
 
    const ids=await page.locator('[id]').evaluateAll(els=>els.map(e=>e.id));assert.equal(new Set(ids).size,ids.length,'ID duplicado');
    assert.match(await page.locator('.ed-hero-photo figcaption').innerText(),/Imagem ilustrativa/);
