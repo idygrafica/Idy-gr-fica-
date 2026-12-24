@@ -36,6 +36,13 @@
 .idy-vitrine-banner{left:34.5%;top:33.6%;width:13.6%;height:26.5%}
 .idy-vitrine-caneta{left:72%;top:75.5%;width:4.7%;height:10.8%}
 .idy-vitrine-garrafa{left:73.5%;top:44.8%;width:14.5%;height:16.9%}
+.idy-vitrine-receituario{left:22.8%;top:51.5%;width:11.5%;height:22.6%;z-index:2;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+.idy-vitrine-abertura .idy-vitrine-receituario .idy-vitrine-medico{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom;inset:0;pointer-events:none;filter:drop-shadow(0 2px 1.5px #24180f54)}
+.idy-vitrine-receituario .idy-vitrine-medico-label{position:absolute;bottom:-5.8%;left:6%;right:6%;padding:3px 1px;color:#fff;background:#12502f;border:1px solid #d5eacf;border-radius:4px;font-size:clamp(7px,.87vw,13px);font-weight:700;line-height:1.15;letter-spacing:-.02em;text-align:center;white-space:nowrap;pointer-events:none;box-shadow:0 2px 3px #20160d44}
+.idy-vitrine-receituario:hover,.idy-vitrine-receituario:focus-visible{background:transparent}
+.idy-vitrine-atalhos .idy-vitrine-link-saude{font-weight:700}
+@media(max-width:760px){.idy-vitrine-receituario .idy-vitrine-medico-label{display:none}.idy-vitrine-atalhos .idy-vitrine-instrucao{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}}
+
 .idy-vitrine-abertura figcaption{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 12px;color:#173b24;background:#f0f7ef;border:1px solid #c7dfc8;border-radius:8px;font-size:1rem;line-height:1.45;text-align:center;padding:10px 14px;margin-top:8px}
 .idy-vitrine-orientacao{font-weight:700}
 .idy-vitrine-atalhos{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 12px}
@@ -63,8 +70,9 @@
         <a class="idy-vitrine-hotspot idy-vitrine-banner" href="/comunicacao-visual#banners" title="Banners, faixas e lonas" aria-label="Conheça os banners, faixas e lonas da IDY Gráfica"></a>
         <a class="idy-vitrine-hotspot idy-vitrine-caneta" href="/brindes-personalizados#canetas" title="Canetas personalizadas" aria-label="Conheça as canetas personalizadas da IDY Gráfica"></a>
         <a class="idy-vitrine-hotspot idy-vitrine-garrafa" href="/brindes-personalizados#copos-garrafas" title="Garrafas personalizadas" aria-label="Conheça as garrafas personalizadas da IDY Gráfica"></a>
+        <a class="idy-vitrine-hotspot idy-vitrine-receituario" href="/receituario-controlado/" title="Receituários médicos e controlados" aria-label="Receituários médicos e controlados: conheça os modelos e solicite orçamento"><img class="idy-vitrine-medico" src="/assets/loja/vitrine-receituarios-medicos.webp" alt="" width="512" height="512" decoding="async"><span class="idy-vitrine-medico-label" aria-hidden="true">Receituários</span></a>
       </div>
-      <figcaption><span class="idy-vitrine-orientacao">Clique ou toque no produto desejado na vitrine para acessar sua página:</span><nav class="idy-vitrine-atalhos" aria-label="Produtos interativos da vitrine"><a class="idy-vitrine-instrucao" href="/livros-digitais">Livros</a><a class="idy-vitrine-instrucao" href="/comunicacao-visual#banners">Banners</a><a class="idy-vitrine-instrucao" href="/brindes-personalizados#canetas">Canetas</a><a class="idy-vitrine-instrucao" href="/brindes-personalizados#copos-garrafas">Garrafas</a></nav><span class="idy-vitrine-contexto">Vitrine virtual ilustrativa · Atendimento online</span></figcaption>
+      <figcaption><span class="idy-vitrine-orientacao">Clique ou toque no produto desejado na vitrine para acessar sua página:</span><nav class="idy-vitrine-atalhos" aria-label="Produtos interativos da vitrine"><a class="idy-vitrine-instrucao" href="/livros-digitais">Livros</a><a class="idy-vitrine-instrucao idy-vitrine-link-saude" href="/receituario-controlado/">Receituários</a><a class="idy-vitrine-instrucao" href="/comunicacao-visual#banners">Banners</a><a class="idy-vitrine-instrucao" href="/brindes-personalizados#canetas">Canetas</a><a class="idy-vitrine-instrucao" href="/brindes-personalizados#copos-garrafas">Garrafas</a></nav><span class="idy-vitrine-contexto">Vitrine virtual ilustrativa · Atendimento online</span></figcaption>
     </figure>
     <aside class="year-end-banner" aria-labelledby="year-end-banner-title">
       <div class="year-end-banner-copy">
