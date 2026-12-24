@@ -1,0 +1,83 @@
+/* IDY Gráfica — template global de enquadramento. 
+   A página de Livros é a referência; temas especiais preservam a identidade e o conteúdo.
+   Incluído automaticamente pelo build em todas as rotas do sitemap. */
+html[data-idy-template="v1"] {
+  --idy-frame: 1240px;
+  --idy-gutter: 24px;
+  --idy-section-space: clamp(40px, 4.5vw, 64px);
+  --idy-grid-gap: clamp(20px, 2.6vw, 32px);
+  --idy-frame-width: min(var(--idy-frame), calc(100% - var(--idy-gutter) - var(--idy-gutter)));
+}
+
+html[data-idy-template="v1"] body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Mesmo eixo para cabeçalho, conteúdo, seções, rodapé, loja e páginas especiais. */
+html[data-idy-template="v1"] body :is(.container, .wrap, .daily-container, .rx-anvisa26, .order-main, .order-contact) {
+  box-sizing: border-box;
+  width: var(--idy-frame-width);
+  max-width: var(--idy-frame);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+/* Contêineres internos não recebem uma segunda margem externa. */
+html[data-idy-template="v1"] body :is(.container, .wrap, .daily-container) :is(.container, .wrap, .daily-container) {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* O menu compacto mantém a sua lógica e recebe a mesma linha de margem. */
+html[data-idy-template="v1"] body .nav[data-nav-compact] .container {
+  width: var(--idy-frame-width);
+  max-width: var(--idy-frame);
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* O pedido tem fluxo próprio: quadro externo comum, conteúdo sem margem duplicada. */
+html[data-idy-template="v1"] body.order-page :is(.order-main, .order-contact) {
+  padding-inline: 0;
+}
+
+/* Ritmo das páginas de serviço, sem forçar alturas de fotos, cards ou texto. */
+html[data-idy-template="v1"] body.editorial-page .ed-hero-grid {
+  gap: clamp(24px, 3.5vw, 48px);
+}
+html[data-idy-template="v1"] body:is(.editorial-page, .rx-page) .ed-section:not(.print-showcase):not(.ed-quote):not(.ed-faq):not([aria-labelledby="receituario-relacionados"]) {
+  padding-block: var(--idy-section-space);
+}
+html[data-idy-template="v1"] body:is(.editorial-page, .rx-page) .ed-section-heading {
+  column-gap: var(--idy-grid-gap);
+  margin-bottom: 24px;
+}
+html[data-idy-template="v1"] body:is(.editorial-page, .rx-page) .ed-services {
+  gap: var(--idy-grid-gap);
+}
+
+/* Permite quebra de palavras longas sem esconder erros de layout com overflow:hidden.
+   Não altera recortes de documentos, proporções de produtos, carrosséis ou hotspots 3D. */
+html[data-idy-template="v1"] main :is(h1,h2,h3,p,li,figcaption) {
+  overflow-wrap: break-word;
+}
+html[data-idy-template="v1"] main video {
+  max-width: 100%;
+}
+html[data-idy-template="v1"] :is(a,button,input,select,textarea,summary):focus-visible {
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  html[data-idy-template="v1"] {
+    --idy-gutter: 16px;
+    --idy-section-space: 40px;
+    --idy-grid-gap: 20px;
+  }
+  html[data-idy-template="v1"] body:is(.editorial-page, .rx-page) .ed-section-heading {
+    row-gap: 12px;
+  }
+}
+@media (max-width: 360px) {
+  html[data-idy-template="v1"] { --idy-gutter: 12px; }
+}
