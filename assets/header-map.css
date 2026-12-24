@@ -131,3 +131,16 @@
     margin: 0;
   }
 }
+
+/* Contato flutuante compacto no celular: preserva o foco nos produtos. */
+@media (max-width: 700px) {
+  body .whats-widget { position:fixed!important;top:auto!important;right:12px!important;bottom:max(12px,env(safe-area-inset-bottom,0px))!important;gap:0!important;visibility:visible!important; }
+  body .whats-widget .whats-note, body .whats-widget .whats-copy, body .whats-widget .whats-arrow {display:none!important}
+  body .whats-widget .whats.whats-pro.whats-new {display:flex!important;position:relative!important;inset:auto!important;width:54px!important;height:54px!important;min-width:54px!important;padding:0!important;border-radius:50%!important;border:2px solid #fff!important;background:#087b42!important;align-items:center!important;justify-content:center!important;box-shadow:0 4px 15px #0c352f38!important}
+  body .whats-widget .whats.whats-pro.whats-new:hover {background:#076138!important;transform:none!important}
+  body .whats-widget .whats-icon.whats-icon-clean {width:30px!important;height:30px!important;flex:0 0 30px!important;margin:0!important;padding:0!important;background:transparent!important;color:#fff!important;border:0!important;box-shadow:none!important}
+  body .whats-widget .whats-icon.whats-icon-clean svg {display:block!important;width:30px!important;height:30px!important;color:#fff!important}
+  body .whats-widget .whats.whats-pro.whats-new:focus-visible {outline:3px solid #092a52!important;outline-offset:3px!important}
+  body:has(.whats-widget) .footer {padding-bottom:85px}
+  html:has(.whats-widget) {scroll-padding-bottom:80px}
+}

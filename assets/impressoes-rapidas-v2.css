@@ -89,3 +89,6 @@
 .ir-page .ir-formats strong, .ir-page .ir-formats span {
   display: block;
 }
+
+/* Imagens aprovadas: proporção original sem ocultar o produto. */
+.dtf-page .dtf-hero-photo .ed-hero-image>img{height:auto;aspect-ratio:3/2;object-fit:contain;object-position:center;display:block;background:#eef1ee}

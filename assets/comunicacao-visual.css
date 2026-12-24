@@ -55,3 +55,11 @@
 .communication-page .ed-service-image.ed-production-video{width:100%;height:auto;min-height:0;aspect-ratio:768 / 470;align-self:center;background:#15231c;scroll-margin-top:115px}
 .communication-page .ed-production-video video{display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:768 / 470}
 .communication-page .ed-service-content .ed-production-caption{font-weight:700;font-size:13px;color:#216332;margin:0 0 12px}
+
+/* Duas provas reais da sinalização, sem ampliar a montagem inteira. */
+.communication-page .cv-signage{display:grid;grid-template-columns:1fr 1fr;gap:4px;overflow:hidden;background:#f0f3f7}
+.communication-page .cv-signage img{min-width:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.communication-page .cv-signage img+img{object-position:50% 35%}
+.communication-page .cv-display{position:relative;background:#edf1ee}
+.communication-page .cv-display img{width:100%;height:100%;object-fit:contain}
+.communication-page .cv-display .cv-banner-caption{z-index:1}
