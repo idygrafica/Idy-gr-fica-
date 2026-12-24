@@ -146,6 +146,16 @@ try {
             ids:[...document.querySelectorAll('[id]')].map(e=>e.id),
             videos:[...document.querySelectorAll('video[src],video source[src],video[poster]')].flatMap(e=>[e.getAttribute('src'),e.getAttribute('poster')].filter(Boolean))
           }));
+          // Approved standalone images should remain sharp and never expand a mosaic.
+          const refreshed=await page.locator('img[src*="dtf-tecido-e-uv"],img[src*="apostilas-acabadas"],img[src*="comanda-posto-modelo"],img[src*="comanda-pizza-modelo"],img[src*="displays-balcao"]').evaluateAll(images=>images.map(i=>({src:i.getAttribute('src'),width:i.naturalWidth,height:i.naturalHeight,display:i.getBoundingClientRect().width})));
+          for(const image of refreshed)if(image.width<1500||image.height<1000||image.display>image.width)record(path,width,'qualidade visual','Imagem insuficiente: '+image.src);
+          if(width<=620){
+            const widget=page.locator('.whats-widget .whats.whats-pro.whats-new');
+            if(await widget.count()&&await widget.isVisible()){
+              const rect=await widget.boundingBox();
+              if(rect&&(rect.width>58||rect.height>58||rect.x<0||rect.x+rect.width>width))record(path,width,'contato','Atalho do WhatsApp fora do padrão compacto: '+JSON.stringify(rect));
+            }
+          }
           if(scan.width>scan.viewport)record(path,width,'responsividade','Rolagem horizontal '+scan.width+' / '+scan.viewport);
           for(const image of scan.images)record(path,width,'imagem','Imagem sem carregar: '+image);
           if(width===1440)pageDir.set(path,scan);
